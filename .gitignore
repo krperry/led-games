@@ -1,0 +1,11 @@
+# The games live in their own repositories. Never add them to this one.
+/games/
+/led-*/
+/accessible_led_game_prompts/
+
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/

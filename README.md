@@ -1,0 +1,88 @@
+# LED Games
+
+All the LED games in one place. Install it once, choose a game from the menu,
+and play. It is made for blind and sighted players alike, and works with JAWS,
+NVDA or plain Windows speech.
+
+The games are Auto Race, Baseball, Basketball, Bowling, Codebreaker, Football,
+Golf, Gravity, Space Defense, Sub Chase, Tank Battle and Word Arcade.
+
+## The menu
+
+- **Up and Down Arrow:** choose a game
+- **A letter:** jump to the next game that starts with it
+- **Enter:** play. The mouse also works.
+- **F1:** help
+- **Escape:** close the menu
+
+When you leave a game you come back to the menu. In a game, F1 is that game's
+own help.
+
+High scores and settings are the same ones that a game uses when it is
+installed by itself, so nothing is lost by changing to LED Games.
+
+## Build the Windows installer
+
+    pwsh -File build.ps1
+
+This gets the latest of every game from GitHub, compiles them with the menu
+into one program, tests the menu and each game in it, and makes
+`dist/LEDGamesSetup-<version>.exe`. It stops if any step fails.
+
+You need Git, PowerShell 7, [uv](https://docs.astral.sh/uv/) and Inno Setup 6.
+If Inno Setup is not in `C:\tools\Inno Setup 6`, change the path in
+`build.ps1`.
+
+- `pwsh -File update.ps1` only gets the latest games.
+- `pwsh -File build.ps1 -NoUpdate` builds with the games you already have.
+- `uv run main.py` runs the menu without building, after `update.ps1`.
+
+"The latest" is what is on each game's main branch on GitHub. Push a change to
+a game before you build, or it will not be included.
+
+## The games are not in this repository
+
+Each game has a repository of its own. `update.ps1` clones them into `games/`,
+which Git ignores here. Don't edit the copies in `games/`. Change a game in
+its own repository instead.
+
+## Add a game
+
+Add it to `games.json`: its folder, its name in the menu, a few words about
+it, and its repository. Then build. `update.ps1` lists any `led-*` repository
+of krperry that is not in the menu yet.
+
+A game needs `main.py`, `pyproject.toml` and an `assets` folder, and must
+accept `--self-test FILE`, like the others. If it uses a library that no other
+game does, `stage.py` stops and says how to add it.
+
+## Make a release
+
+1. Set the new version in `menu.py` and `pyproject.toml`.
+2. Add a part for it to the top of `CHANGELOG.md`.
+3. Commit and push to `main`.
+4. Run `pwsh -File release.ps1`.
+
+This runs the tests, builds the installer with the latest games, and publishes
+it on GitHub. The notes list the version of every game inside.
+
+## Files
+
+- `games.json`: the games, in the order of the menu
+- `main.py`: starts the menu, or a game when given `--game FOLDER`
+- `menu.py`: the menu's window, keys and speech
+- `update.ps1`: gets the latest games
+- `stage.py`: gets the games ready to be packed
+- `build.ps1` and `installer.iss`: make the program and its installer
+- `make_icon.py`: makes the icon
+- `tests/`: run with `uv run pytest tests`
+
+All the games share one copy of Python and its libraries, which is why the
+installer is small. Each still runs in a process of its own.
+
+## License
+
+LED Games is open source under the [MIT License](LICENSE). It is by Ken Perry.
+The installer also contains Python, pygame-ce (LGPL), numpy,
+accessible_output2 and other libraries under their own licenses. Their texts
+are in the `licenses` folder where it is installed.

@@ -1,0 +1,21 @@
+[project]
+name = "led-games"
+version = "1.0.0"
+description = "One accessible menu for all the LED games"
+license = "MIT"
+requires-python = ">=3.15"
+# Every library that any game needs. stage.py checks this against the games.
+dependencies = [
+    "accessible-output2",
+    "numpy",
+    "pygame-ce",
+]
+
+[dependency-groups]
+build = [
+    "pyinstaller>=6.22.3",
+]
+dev = ["pytest"]
+
+[tool.uv]
+package = false

@@ -1,0 +1,51 @@
+"""LED Games: one menu for all the LED games. Run with: uv run main.py
+
+The same program is also every game. The menu starts itself again with
+--game FOLDER, so each game runs in its own process, just as it does alone.
+"""
+import os
+import subprocess
+import sys
+import types
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+GAMES = HERE / "games"
+
+
+def run_game(folder: str, arguments: list[str]) -> None:
+    """Become a game: run its main.py as if it had been started itself."""
+    script = GAMES / folder / "main.py"
+    sys.argv = [str(script), *arguments]
+    sys.path.insert(0, str(script.parent))      # its modules before ours
+    module = types.ModuleType("__main__")
+    module.__file__ = str(script)
+    sys.modules["__main__"] = module
+    exec(compile(script.read_bytes(), str(script), "exec"), module.__dict__)
+
+
+def start_game(folder: str) -> subprocess.Popen:
+    """Start a game in a process of its own."""
+    program = [sys.executable]
+    if not getattr(sys, "frozen", False):
+        program.append(str(HERE / "main.py"))
+    # Tells PyInstaller that this is a new program, not a part of this one.
+    return subprocess.Popen(
+        [*program, "--game", folder],
+        env={**os.environ, "PYINSTALLER_RESET_ENVIRONMENT": "1"})
+
+
+def main() -> None:
+    if len(sys.argv) >= 3 and sys.argv[1] == "--game":
+        run_game(sys.argv[2], sys.argv[3:])
+        return
+    # Imported only here, so that nothing of ours is loaded in a game.
+    import menu
+    if len(sys.argv) == 3 and sys.argv[1] == "--self-test":
+        sys.exit(menu.self_test(HERE, sys.argv[2]))
+    menu.Menu(menu.installed_games(HERE), start_game,
+              *menu.make_speaker()).run()
+
+
+if __name__ == "__main__":
+    main()
