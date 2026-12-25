@@ -80,11 +80,11 @@ def test_arrows_go_around(app):
 
 def test_letters_go_through_the_games_that_start_with_them(app):
     heard = []
-    for _ in range(5):
+    for _ in range(6):
         app.key(pygame.K_s)
         heard.append(app.items[app.choice])
-    assert heard == ["Ski Slalom", "Soccer", "Space Defense", "Sub Chase",
-                     "Ski Slalom"]
+    assert heard == ["Ski Slalom", "Soccer", "Space Defense",
+                     "Street Fighting", "Sub Chase", "Ski Slalom"]
 
 
 def test_a_letter_with_no_game_does_nothing(app):

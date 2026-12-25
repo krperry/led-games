@@ -6,7 +6,8 @@ NVDA or plain Windows speech.
 
 The games are Auto Race, Baseball, Basketball, Bowling, Codebreaker, Football,
 Golf, Gravity, Space Defense, Sub Chase, Tank Battle and Word Arcade. The
-beta also has Hockey, Ski Slalom and Soccer.
+beta also has Boxing, Fencing, Hockey, Karate, Ski Slalom, Soccer, Street
+Fighting and Wrestling.
 
 ## Download
 
@@ -77,9 +78,9 @@ game does, `stage.py` stops and says how to add it.
 This runs the tests, builds the installer with the latest games, and publishes
 it on GitHub. The notes list the version of every game inside.
 
-A version with a dash, such as `1.1.0-beta.1`, is a beta. It is published as a
+A version with a dash, such as `1.1.0-beta.2`, is a beta. It is published as a
 pre-release, so the latest normal release stays the latest. The next beta is
-`1.1.0-beta.2`, and the finished version is `1.1.0`.
+`1.1.0-beta.3`, and the finished version is `1.1.0`.
 
 Both kinds include whatever is on each game's main branch. Keep unfinished
 changes to a game that is already released on another branch.

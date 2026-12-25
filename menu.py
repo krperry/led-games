@@ -6,13 +6,13 @@ from typing import Any, Callable
 
 import pygame
 
-VERSION = "1.1.0-beta.1"          # keep the same as pyproject.toml
+VERSION = "1.1.0-beta.2"          # keep the same as pyproject.toml
 NAME = "LED Games Beta" if "-" in VERSION else "LED Games"
 WIDTH, HEIGHT = 1200, 900
 BLACK, WHITE, YELLOW = (10, 9, 12), (244, 244, 240), (255, 214, 64)
 CASE, TRIM, BLUE = (38, 44, 58), (120, 170, 210), (24, 74, 150)
-BOARD = pygame.Rect(40, 130, 1120, 590)
-ROW, ROWS = 36, 16                # menu line height, lines shown
+BOARD = pygame.Rect(40, 106, 1120, 624)
+ROW, ROWS = 29, 21                # menu line height, lines shown
 QUIT = "Quit"
 KEYS = ("Press Up or Down Arrow to choose a game, or the first letter of its "
         "name. Press Enter to play. When you leave a game you come back here."
@@ -219,7 +219,7 @@ class Menu:
         pygame.draw.rect(self.screen, TRIM, box, 4, border_radius=30)
         pygame.draw.rect(self.screen, BLACK, BOARD, border_radius=10)
         pygame.draw.rect(self.screen, TRIM, BOARD, 2, border_radius=10)
-        self.center(NAME, 72, 46)
+        self.center(NAME, 62, 46)
         first = self.first_row()
         for i, item in enumerate(self.items[first:first + ROWS]):
             y = BOARD.y + 8 + i * ROW
@@ -229,8 +229,8 @@ class Menu:
                 pygame.draw.rect(self.screen, BLUE, bar, border_radius=6)
                 pygame.draw.rect(self.screen, YELLOW, bar, 3,
                                  border_radius=6)
-            image = self.font(26, chosen).render(item, True, WHITE)
-            self.screen.blit(image, (BOARD.x + 40, y + 2))
+            image = self.font(24, chosen).render(item, True, WHITE)
+            self.screen.blit(image, (BOARD.x + 40, y))
         self.caption(self.message, 750)
         self.center(HINT, 862, 19, (220, 220, 214), False)
         area = self.picture_area()
