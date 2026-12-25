@@ -4,10 +4,10 @@ All the LED games in one place. Install it once, choose a game from the menu,
 and play. It is made for blind and sighted players alike, and works with JAWS,
 NVDA or plain Windows speech.
 
-The games are Auto Race, Baseball, Basketball, Bowling, Codebreaker, Football,
-Golf, Gravity, Space Defense, Sub Chase, Tank Battle and Word Arcade. The
-beta also has Boxing, Fencing, Hockey, Karate, Ski Slalom, Soccer, Street
-Fighting and Wrestling.
+The games are Auto Race, Baseball, Basketball, Bowling, Brain Baffler,
+Codebreaker, Football, Golf, Gravity, Space Defense, Sub Chase and Tank
+Battle. The beta also has Boxing, Fencing, Hockey, Karate, Ski Slalom, Soccer,
+Street Fighting and Wrestling.
 
 ## Download
 
@@ -24,8 +24,9 @@ Fighting and Wrestling.
 - **F1:** help
 - **Escape:** close the menu
 
-When you leave a game you come back to the menu. In a game, F1 is that game's
-own help.
+In a game, Escape closes it and brings you back to this menu. Shift+Escape
+does what Escape does when the game is installed by itself, such as open its
+own menu. F1 is the game's own help.
 
 High scores and settings are the same ones that a game uses when it is
 installed by itself, so nothing is lost by changing to LED Games.
@@ -78,9 +79,9 @@ game does, `stage.py` stops and says how to add it.
 This runs the tests, builds the installer with the latest games, and publishes
 it on GitHub. The notes list the version of every game inside.
 
-A version with a dash, such as `1.1.0-beta.2`, is a beta. It is published as a
+A version with a dash, such as `1.1.0-beta.3`, is a beta. It is published as a
 pre-release, so the latest normal release stays the latest. The next beta is
-`1.1.0-beta.3`, and the finished version is `1.1.0`.
+`1.1.0-beta.4`, and the finished version is `1.1.0`.
 
 Both kinds include whatever is on each game's main branch. Keep unfinished
 changes to a game that is already released on another branch.

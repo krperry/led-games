@@ -184,3 +184,19 @@ def test_staging_stops_at_an_unknown_use_of_meipass(tmp_path):
     source = make_game(tmp_path / "led-x", "print(sys._MEIPASS)")
     with pytest.raises(SystemExit):
         stage.stage_game(source, tmp_path / "out")
+
+
+def test_escape_closes_a_game_and_shift_escape_does_not(monkeypatch):
+    import main
+    monkeypatch.setattr(pygame.event, "get", pygame.event.get)  # put it back
+    main.leave_with_escape(pygame)
+    pygame.event.clear()
+    for key, mod in ((pygame.K_ESCAPE, 0), (pygame.K_ESCAPE,
+                     pygame.KMOD_LSHIFT), (pygame.K_a, 0)):
+        pygame.event.post(pygame.event.Event(pygame.KEYDOWN, key=key,
+                                             mod=mod))
+    seen = [event for event in pygame.event.get()
+            if event.type in (pygame.KEYDOWN, pygame.QUIT)]
+    assert [event.type for event in seen] == [
+        pygame.QUIT, pygame.KEYDOWN, pygame.KEYDOWN]
+    assert seen[1].key == pygame.K_ESCAPE

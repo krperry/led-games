@@ -6,7 +6,7 @@ from typing import Any, Callable
 
 import pygame
 
-VERSION = "1.1.0-beta.2"          # keep the same as pyproject.toml
+VERSION = "1.1.0-beta.3"          # keep the same as pyproject.toml
 NAME = "LED Games Beta" if "-" in VERSION else "LED Games"
 WIDTH, HEIGHT = 1200, 900
 BLACK, WHITE, YELLOW = (10, 9, 12), (244, 244, 240), (255, 214, 64)
@@ -16,7 +16,8 @@ ROW, ROWS = 29, 21                # menu line height, lines shown
 QUIT = "Quit"
 KEYS = ("Press Up or Down Arrow to choose a game, or the first letter of its "
         "name. Press Enter to play. When you leave a game you come back here."
-        " In a game, F1 is help. Escape closes this menu.")
+        " In a game, F1 is help and Escape comes back here. "
+        "Escape closes this menu.")
 HINT = ("Up and Down: move   Letter: jump   Enter: play   F1: help   "
         "Esc: quit")
 

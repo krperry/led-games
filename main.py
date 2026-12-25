@@ -13,8 +13,27 @@ HERE = Path(__file__).resolve().parent
 GAMES = HERE / "games"
 
 
+def leave_with_escape(pygame) -> None:
+    """Make Escape close a game, which brings back the menu of all games.
+
+    Every game closes itself properly on QUIT. Shift+Escape still does what
+    Escape does in that game when it runs alone, such as open its own menu.
+    """
+    get = pygame.event.get
+
+    def get_events(*args, **more):
+        return [pygame.event.Event(pygame.QUIT)
+                if event.type == pygame.KEYDOWN
+                and event.key == pygame.K_ESCAPE
+                and not event.mod & pygame.KMOD_SHIFT else event
+                for event in get(*args, **more)]
+    pygame.event.get = get_events
+
+
 def run_game(folder: str, arguments: list[str]) -> None:
     """Become a game: run its main.py as if it had been started itself."""
+    import pygame
+    leave_with_escape(pygame)
     script = GAMES / folder / "main.py"
     sys.argv = [str(script), *arguments]
     sys.path.insert(0, str(script.parent))      # its modules before ours

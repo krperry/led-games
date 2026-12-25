@@ -3,6 +3,13 @@
 The version is in `menu.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.1.0-beta.3, 25 December 2026
+
+- Escape in any game brings you back to the menu of all the games.
+  Shift+Escape opens the game's own menu.
+- Word Arcade is now Brain Baffler, with the eight games of the original.
+- Basketball now plays like the original of 1978.
+
 ## 1.1.0-beta.2, 25 December 2026
 
 - Five more new games to try: Boxing, Fencing, Karate, Street Fighting and

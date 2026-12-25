@@ -15,6 +15,9 @@
   "about": "Step in, score and guard in a ring of lights.",
   "beta": true,
   "repo": "https://github.com/krperry/led-boxing.git"},
+ {"folder": "led-word-arcade", "title": "Brain Baffler",
+  "about": "Eight word and memory games from 1979.",
+  "repo": "https://github.com/krperry/led-word-arcade.git"},
  {"folder": "led-codebreaker", "title": "Codebreaker",
   "about": "Work out the secret code from the clues.",
   "repo": "https://github.com/krperry/led-codebreaker.git"},
@@ -59,12 +62,5 @@
   "repo": "https://github.com/krperry/led-sub-chase.git"},
  {"folder": "led-tank-battle", "title": "Tank Battle",
   "about": "Rover tag on a field of lights.",
-  "repo": "https://github.com/krperry/led-tank-battle.git"},
- {"folder": "led-word-arcade", "title": "Word Arcade",
-  "about": "Word and memory puzzles.",
-  "repo": "https://github.com/krperry/led-word-arcade.git"},
- {"folder": "led-wrestling", "title": "Wrestling",
-  "about": "Control, resist or release on a mat of lights.",
-  "beta": true,
-  "repo": "https://github.com/krperry/led-wrestling.git"}
+  "repo": "https://github.com/krperry/led-tank-battle.git"}
 ]
