@@ -3,6 +3,11 @@
 The version is in `menu.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.1.0-beta.5, 25 December 2026
+
+- Hockey now plays like the original of 1978. The Hockey of the earlier betas
+  is still in it, under New game.
+
 ## 1.1.0-beta.4, 25 December 2026
 
 - Wrestling is back. It was left out of beta 3 by mistake, so there are twenty
