@@ -52,6 +52,15 @@ def test_every_game_is_complete_and_listed_once():
     assert len({game["folder"] for game in GAMES}) == len(GAMES)
 
 
+def test_the_readme_names_the_games_of_the_menu():
+    words = " ".join((HERE / "README.md").read_text("utf-8").split())
+    part = words[words.index("The games are"):words.index("## Download")]
+    named = re.split(r", | and ", re.sub(
+        r"The games are |The beta also has |\.", "", part).replace(
+            "Tank Battle ", "Tank Battle, ").strip())
+    assert sorted(named) == sorted(game["title"] for game in GAMES)
+
+
 def test_only_a_beta_has_the_beta_games():
     games = [{"folder": "led-a"}, {"folder": "led-b", "beta": True}]
     assert stage.chosen_games(games, "1.1.0-beta.1") == games

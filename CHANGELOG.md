@@ -3,6 +3,11 @@
 The version is in `menu.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.1.0-beta.4, 25 December 2026
+
+- Wrestling is back. It was left out of beta 3 by mistake, so there are twenty
+  games again. Everything else is the same as in beta 3.
+
 ## 1.1.0-beta.3, 25 December 2026
 
 - Escape in any game brings you back to the menu of all the games.

@@ -62,5 +62,9 @@
   "repo": "https://github.com/krperry/led-sub-chase.git"},
  {"folder": "led-tank-battle", "title": "Tank Battle",
   "about": "Rover tag on a field of lights.",
-  "repo": "https://github.com/krperry/led-tank-battle.git"}
+  "repo": "https://github.com/krperry/led-tank-battle.git"},
+ {"folder": "led-wrestling", "title": "Wrestling",
+  "about": "Control, resist or release on a mat of lights.",
+  "beta": true,
+  "repo": "https://github.com/krperry/led-wrestling.git"}
 ]
