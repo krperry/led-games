@@ -6,13 +6,13 @@ from typing import Any, Callable
 
 import pygame
 
-NAME = "LED Games"
-VERSION = "1.0.0"                 # keep the same as pyproject.toml
+VERSION = "1.1.0-beta.1"          # keep the same as pyproject.toml
+NAME = "LED Games Beta" if "-" in VERSION else "LED Games"
 WIDTH, HEIGHT = 1200, 900
 BLACK, WHITE, YELLOW = (10, 9, 12), (244, 244, 240), (255, 214, 64)
 CASE, TRIM, BLUE = (38, 44, 58), (120, 170, 210), (24, 74, 150)
 BOARD = pygame.Rect(40, 130, 1120, 590)
-ROW, ROWS = 44, 13                # menu line height, lines shown
+ROW, ROWS = 36, 16                # menu line height, lines shown
 QUIT = "Quit"
 KEYS = ("Press Up or Down Arrow to choose a game, or the first letter of its "
         "name. Press Enter to play. When you leave a game you come back here."
@@ -230,7 +230,7 @@ class Menu:
                 pygame.draw.rect(self.screen, YELLOW, bar, 3,
                                  border_radius=6)
             image = self.font(26, chosen).render(item, True, WHITE)
-            self.screen.blit(image, (BOARD.x + 40, y + 6))
+            self.screen.blit(image, (BOARD.x + 40, y + 2))
         self.caption(self.message, 750)
         self.center(HINT, 862, 19, (220, 220, 214), False)
         area = self.picture_area()

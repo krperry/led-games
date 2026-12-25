@@ -5,7 +5,15 @@ and play. It is made for blind and sighted players alike, and works with JAWS,
 NVDA or plain Windows speech.
 
 The games are Auto Race, Baseball, Basketball, Bowling, Codebreaker, Football,
-Golf, Gravity, Space Defense, Sub Chase, Tank Battle and Word Arcade.
+Golf, Gravity, Space Defense, Sub Chase, Tank Battle and Word Arcade. The
+beta also has Hockey, Ski Slalom and Soccer.
+
+## Download
+
+- [The latest release](https://github.com/krperry/led-games/releases/latest)
+- [All releases](https://github.com/krperry/led-games/releases), with the betas
+  marked "Pre-release". A beta has new games to try before they are finished.
+  It installs beside the normal LED Games as "LED Games Beta".
 
 ## The menu
 
@@ -52,6 +60,9 @@ Add it to `games.json`: its folder, its name in the menu, a few words about
 it, and its repository. Then build. `update.ps1` lists any `led-*` repository
 of krperry that is not in the menu yet.
 
+A new game can be tried in a beta first: give it `"beta": true`. Only betas
+include it. Remove that when the game is ready for everyone.
+
 A game needs `main.py`, `pyproject.toml` and an `assets` folder, and must
 accept `--self-test FILE`, like the others. If it uses a library that no other
 game does, `stage.py` stops and says how to add it.
@@ -65,6 +76,13 @@ game does, `stage.py` stops and says how to add it.
 
 This runs the tests, builds the installer with the latest games, and publishes
 it on GitHub. The notes list the version of every game inside.
+
+A version with a dash, such as `1.1.0-beta.1`, is a beta. It is published as a
+pre-release, so the latest normal release stays the latest. The next beta is
+`1.1.0-beta.2`, and the finished version is `1.1.0`.
+
+Both kinds include whatever is on each game's main branch. Keep unfinished
+changes to a game that is already released on another branch.
 
 ## Files
 

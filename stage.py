@@ -1,7 +1,8 @@
 """Gets the games ready to be packed. build.ps1 runs this.
 
 Copies what each game needs to run from games/ to build/stage/, and writes
-build/games_imports.py, which tells PyInstaller the modules they import.
+build/games_imports.py, which tells PyInstaller the modules they import. It
+also writes build/games.json, the list of the games in this build.
 """
 import ast
 import json
@@ -23,6 +24,11 @@ def requirements(folder: Path) -> set[str]:
     project = tomllib.loads((folder / "pyproject.toml").read_text("utf-8"))
     return {re.split(r"[^\w.-]", line)[0].lower().replace("_", "-")
             for line in project["project"]["dependencies"]}
+
+
+def chosen_games(games: list[dict], version: str) -> list[dict]:
+    """A normal version leaves out the games that are marked as beta."""
+    return [game for game in games if "-" in version or not game.get("beta")]
 
 
 def stage_game(source: Path, target: Path) -> set[str]:
@@ -60,7 +66,10 @@ def main() -> None:
     stage = HERE / "build" / "stage"
     if stage.exists():
         shutil.rmtree(stage)
-    games = json.loads((HERE / "games.json").read_text(encoding="utf-8"))
+    project = tomllib.loads((HERE / "pyproject.toml").read_text("utf-8"))
+    games = chosen_games(
+        json.loads((HERE / "games.json").read_text(encoding="utf-8")),
+        project["project"]["version"])
     have, imports = requirements(HERE), set()
     for game in games:
         source = HERE / "games" / game["folder"]
@@ -71,6 +80,8 @@ def main() -> None:
             raise SystemExit(f"{game['folder']} needs {', '.join(missing)}. "
                              "Run: uv add " + " ".join(missing))
         imports |= stage_game(source, stage / game["folder"])
+    (HERE / "build" / "games.json").write_text(
+        json.dumps(games, indent=1) + "\n", encoding="utf-8")
     (HERE / "build" / "games_imports.py").write_text(
         "\n".join(sorted(imports)) + "\n", encoding="utf-8")
     print(f"Staged {len(games)} games")

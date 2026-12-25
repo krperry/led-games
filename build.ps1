@@ -17,7 +17,7 @@ uv run --group build pyinstaller --noconfirm --clean --windowed --log-level WARN
     --icon "$PSScriptRoot\assets\icon.ico" `
     --paths "$PSScriptRoot\build" --hidden-import games_imports `
     --add-data "$PSScriptRoot\assets;assets" `
-    --add-data "$PSScriptRoot\games.json;." `
+    --add-data "$PSScriptRoot\build\games.json;." `
     --add-data "$PSScriptRoot\build\stage;games" main.py
 if ($LASTEXITCODE) { throw "PyInstaller failed" }
 
@@ -26,7 +26,7 @@ $licenses = "dist\LEDGames\licenses"
 $packages = ".venv\Lib\site-packages"
 New-Item -ItemType Directory -Force $licenses | Out-Null
 Copy-Item LICENSE "$licenses\LED Games.txt"
-$games = Get-Content games.json -Raw | ConvertFrom-Json
+$games = Get-Content build\games.json -Raw | ConvertFrom-Json
 foreach ($game in $games) {
     if (Test-Path "games\$($game.folder)\LICENSE") {
         Copy-Item "games\$($game.folder)\LICENSE" "$licenses\LED $($game.title).txt"

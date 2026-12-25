@@ -3,13 +3,22 @@
   #define AppVersion "1.0.0"
 #endif
 
+; A version with a dash is a beta. It installs beside the normal one.
+#if Pos("-", AppVersion) > 0
+  #define Name "LED Games Beta"
+  #define Id "{{6E0C1B52-3F0B-4C7E-9C55-0D6B1E7A42F9}"
+#else
+  #define Name "LED Games"
+  #define Id "{{308A5AA4-90E1-430F-A013-50D3D0876A38}"
+#endif
+
 [Setup]
-AppId={{308A5AA4-90E1-430F-A013-50D3D0876A38}
-AppName=LED Games
+AppId={#Id}
+AppName={#Name}
 AppVersion={#AppVersion}
-AppVerName=LED Games {#AppVersion}
-DefaultDirName={autopf}\LED Games
-DefaultGroupName=LED Games
+AppVerName={#Name} {#AppVersion}
+DefaultDirName={autopf}\{#Name}
+DefaultGroupName={#Name}
 DisableProgramGroupPage=yes
 ; Installs for the current user, so no administrator password is needed.
 PrivilegesRequired=lowest
@@ -35,8 +44,8 @@ Type: filesandordirs; Name: "{app}\_internal"
 Source: "dist\LEDGames\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
 
 [Icons]
-Name: "{autoprograms}\LED Games"; Filename: "{app}\LEDGames.exe"
-Name: "{autodesktop}\LED Games"; Filename: "{app}\LEDGames.exe"; Tasks: desktopicon
+Name: "{autoprograms}\{#Name}"; Filename: "{app}\LEDGames.exe"
+Name: "{autodesktop}\{#Name}"; Filename: "{app}\LEDGames.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\LEDGames.exe"; Description: "&Open LED Games now"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\LEDGames.exe"; Description: "&Open {#Name} now"; Flags: nowait postinstall skipifsilent

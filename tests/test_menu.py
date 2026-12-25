@@ -46,9 +46,20 @@ def test_versions_match():
 
 def test_every_game_is_complete_and_listed_once():
     for game in GAMES:
-        assert set(game) == {"folder", "title", "about", "repo"}
+        assert set(game) - {"beta"} == {"folder", "title", "about", "repo"}
+        assert game.get("beta", True) is True
         assert re.fullmatch(r"led-[a-z-]+", game["folder"])
     assert len({game["folder"] for game in GAMES}) == len(GAMES)
+
+
+def test_only_a_beta_has_the_beta_games():
+    games = [{"folder": "led-a"}, {"folder": "led-b", "beta": True}]
+    assert stage.chosen_games(games, "1.1.0-beta.1") == games
+    assert stage.chosen_games(games, "1.1.0") == games[:1]
+
+
+def test_the_menu_says_whether_it_is_a_beta():
+    assert ("Beta" in menu.NAME) == ("-" in menu.VERSION)
 
 
 def test_games_are_never_committed():
@@ -69,10 +80,11 @@ def test_arrows_go_around(app):
 
 def test_letters_go_through_the_games_that_start_with_them(app):
     heard = []
-    for _ in range(3):
+    for _ in range(5):
         app.key(pygame.K_s)
         heard.append(app.items[app.choice])
-    assert heard == ["Space Defense", "Sub Chase", "Space Defense"]
+    assert heard == ["Ski Slalom", "Soccer", "Space Defense", "Sub Chase",
+                     "Ski Slalom"]
 
 
 def test_a_letter_with_no_game_does_nothing(app):
@@ -87,7 +99,7 @@ def test_enter_starts_every_game(app):
         app.playing.returncode = 0
         app.update(0.1)
         app.update(1)
-        assert app.said[-1].startswith(f"LED Games. {game['title']}")
+        assert app.said[-1].startswith(f"{menu.NAME}. {game['title']}")
         app.key(pygame.K_DOWN)
 
 
