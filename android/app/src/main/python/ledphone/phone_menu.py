@@ -19,7 +19,10 @@ MORE = [
      "about": "Try them, and hear their names."},
     {"folder": "@settings", "title": "Phone settings",
      "about": "Voice, speech speed, flick length, thumbs and "
-              "vibration."}]
+              "vibration."},
+    {"folder": "@support", "title": "Support",
+     "about": "Questions or problems? Write to "
+              f"{phone.SUPPORT}. Double tap to start an email."}]
 KEYS = ("Flick right or down for the next line, and left or up for the line "
         "before. Double tap anywhere to choose. In a game, the top of the "
         "screen is a strip for questions. Flick down on it to hear the "
@@ -110,7 +113,13 @@ class PhoneMenu(menu.Menu):
             super().choose()
             return
         {"@gestures": self.show_games, "@practice": self.start_practice,
-         "@settings": self.show_settings}[MORE[more]["folder"]]()
+         "@settings": self.show_settings,
+         "@support": self.write_email}[MORE[more]["folder"]]()
+
+    def write_email(self) -> None:
+        if not phone.host.openMail(phone.SUPPORT):
+            self.say("There is no email app on this phone. Write to "
+                     f"{phone.SUPPORT}.")
 
     def start_practice(self) -> None:
         self.practicing = True

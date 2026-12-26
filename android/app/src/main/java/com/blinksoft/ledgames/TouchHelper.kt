@@ -1,4 +1,4 @@
-package io.github.krperry.ledgames
+package com.blinksoft.ledgames
 
 import android.accessibilityservice.AccessibilityService
 import android.content.BroadcastReceiver
@@ -102,7 +102,7 @@ class TouchHelper : AccessibilityService() {
     override fun onInterrupt() {}
 
     companion object {
-        private const val ACTION = "io.github.krperry.ledgames.WINDOW"
+        private const val ACTION = "com.blinksoft.ledgames.WINDOW"
         private const val WINDOW = "window"
         private const val IN_FRONT = "front"
 

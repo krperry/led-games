@@ -1,4 +1,4 @@
-package io.github.krperry.ledgames
+package com.blinksoft.ledgames
 
 import android.app.Instrumentation
 import android.app.UiAutomation

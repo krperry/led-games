@@ -31,7 +31,7 @@ def go_to(player, title):
 
 def test_start_a_game_and_come_back(menu, host):
     app = menu.app
-    assert app.items[-1] == "Quit" and len(app.items) == 24
+    assert app.items[-1] == "Quit" and len(app.items) == 25
     menu.flick(0.5, 0.5, "right")
     assert host.said[-1].startswith("Baseball")
     double_tap(menu)
@@ -124,6 +124,16 @@ def test_gestures_of_any_game(menu, host):
     assert "change lanes" in text and host.shows >= 2
 
 
+def test_support(menu, host):
+    go_to(menu, "Support")
+    assert "kperry@blinksoft.com" in menu.app.line()
+    menu.app.choose()
+    assert host.mail == "kperry@blinksoft.com" and menu.app.running
+    host.has_mail = False
+    menu.app.choose()
+    assert "no email app" in host.said[-1]
+
+
 def test_practice(menu, host):
     go_to(menu, "Practice the gestures")
     menu.app.choose()
@@ -202,10 +212,11 @@ def test_draw(menu, host):
 def test_help_page(play, host):
     from ledphone import reader
     player = play("led-golf", True)
-    script(host, key(20), key(111))
+    script(host, key(20), key(123), key(111))
     page = REPO / "games" / "led-golf" / "assets" / "help.html"
     assert reader.open_help(page.as_uri())
     assert any("names keys" in text for text in host.said)
+    assert "kperry@blinksoft.com" in " ".join(host.said)
     assert player.app.running
     assert not reader.open_help("https://example.com")
 

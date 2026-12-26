@@ -1,4 +1,4 @@
-package io.github.krperry.ledgames
+package com.blinksoft.ledgames
 
 import android.app.Activity
 import android.media.AudioManager

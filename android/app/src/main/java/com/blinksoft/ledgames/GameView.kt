@@ -1,4 +1,4 @@
-package io.github.krperry.ledgames
+package com.blinksoft.ledgames
 
 import android.content.Context
 import android.graphics.Bitmap

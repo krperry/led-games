@@ -25,6 +25,7 @@ CHOICES = {"Speech speed": (tuple(SPEEDS), "as in Android"),
 TALKBACK = ("Please turn TalkBack off to play. It keeps the gestures for "
             "itself, and LED Games speaks without it. Hold both volume keys "
             "for three seconds.")
+SUPPORT = "kperry@blinksoft.com"
 
 host = None
 ops = array("f")

@@ -234,6 +234,7 @@ def open_help(url: str, *_, **__) -> bool:
     parser.close_part()
     lines = ["This help is also for the computer, so it names keys. For the "
              "gestures of this game, go back and flick down on the top "
-             "strip."] + parser.found
+             "strip."] + parser.found + [
+                 f"For questions or problems, write to {phone.SUPPORT}."]
     open_over(gestures.engine.app, ListPage("Help", lambda: lines))
     return True

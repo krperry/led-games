@@ -22,15 +22,15 @@ val signing = Properties().apply {
 }
 
 android {
-    namespace = "io.github.krperry.ledgames"
+    namespace = "com.blinksoft.ledgames"
     compileSdk = 36
     defaultConfig {
-        applicationId = "io.github.krperry.ledgames"
+        applicationId = "com.blinksoft.ledgames"
         minSdk = 26
         targetSdk = 36
-        versionCode = 10
-        versionName = "1.1.0-android.10"
-        testInstrumentationRunner = "io.github.krperry.ledgames.TwoFingers"
+        versionCode = 11
+        versionName = "1.1.0-android.11"
+        testInstrumentationRunner = "com.blinksoft.ledgames.TwoFingers"
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
     }
     signingConfigs {

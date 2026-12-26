@@ -4,7 +4,7 @@ All twenty LED Games on an Android phone or tablet, played with gestures. The
 games speak by themselves. A keyboard works too, with the same keys as on
 Windows.
 
-This is a test version, `1.1.0-android.10`. It runs on a Pixel 8 Pro, but
+This is a test version, `1.1.0-android.11`. It runs on a Pixel 8 Pro, but
 not every game has been played on it yet.
 
 ## Play
@@ -21,12 +21,13 @@ game and what they do. The game stops while you read. On a keyboard it is F9.
 [GESTURES.md](GESTURES.md) lists all the gestures. The app reads the same
 page, so the two always agree.
 
-The menu of all games has three lines that Windows does not have:
+The menu of all games has four lines that Windows does not have:
 
 - **Gestures:** read the gestures of any game
 - **Practice the gestures:** make a gesture and hear its name
 - **Phone settings:** voice, speech speed, flick length, swapped thumbs,
   vibration
+- **Support:** write an email to kperry@blinksoft.com
 
 ### Speech
 
@@ -80,7 +81,7 @@ It needs Android 8 or newer, on a 64-bit phone.
   plays Auto Race with two fingers. The log shows what it does and hears.
 
       adb shell am instrument -w \
-        io.github.krperry.ledgames.test/io.github.krperry.ledgames.TwoFingers
+        com.blinksoft.ledgames.test/com.blinksoft.ledgames.TwoFingers
 
 - `adb logcat -s LEDGames python.stderr` shows what the debug version says,
   and any problems.
@@ -135,7 +136,7 @@ repository: without it nobody can update the app. Put a file
 4. Publish it on GitHub as a pre-release, with a tag that starts with
    `android-v`. So the Windows release stays the latest:
 
-       gh release create android-v1.1.0-android.10 PATH_TO_APK --prerelease
+       gh release create android-v1.1.0-android.11 PATH_TO_APK --prerelease
 
 An app signed with the release key cannot replace one from `installDebug`, or
 the other way around. Uninstall the old one first.

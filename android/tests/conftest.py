@@ -32,7 +32,7 @@ class FakeHost:
         self.lines, self.said, self.boxes = [], [], []
         self.playing, self.sheets, self.shows = {}, {0}, 0
         self.talkback = self.reader = self.talking = False
-        self.up = "up"
+        self.up, self.mail, self.has_mail = "up", "", True
         self.started, self.result, self.sounds = [], -1, 0
         self.buzzes, self.helper, self.voice = 0, False, None
 
@@ -95,6 +95,9 @@ class FakeHost:
     def setVoice(self, name, speed): self.voice = name, speed
     def usesReader(self): return self.reader
     def upIs(self): return self.up
+    def openMail(self, address):
+        self.mail = address
+        return self.has_mail
     def usualSpeed(self): return 1.0
     def vibrate(self): self.buzzes += 1
 

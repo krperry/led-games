@@ -13,7 +13,7 @@ import threading
 import time
 from pathlib import Path
 
-APP = "io.github.krperry.ledgames"
+APP = "com.blinksoft.ledgames"
 GAMES = json.loads((Path(__file__).resolve().parents[2] / "games.json")
                    .read_text(encoding="utf-8"))
 

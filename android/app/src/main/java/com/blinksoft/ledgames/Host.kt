@@ -1,5 +1,8 @@
-package io.github.krperry.ledgames
+package com.blinksoft.ledgames
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
@@ -95,6 +98,14 @@ class Host(private val screen: GameScreen) {
         result = -1
         screen.runOnUiThread { screen.startGame(folder) }
     }
+
+    /** False if there is no email app. */
+    fun openMail(address: String): Boolean = try {
+        screen.startActivity(Intent(Intent.ACTION_SENDTO,
+            Uri.parse("mailto:$address"))
+            .putExtra(Intent.EXTRA_SUBJECT, "LED Games for Android"))
+        true
+    } catch (_: ActivityNotFoundException) { false }
 
     fun gameResult() = result
 
