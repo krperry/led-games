@@ -4,10 +4,13 @@ All the LED games in one place. Install it once, choose a game from the menu,
 and play. It is made for blind and sighted players alike, and works with JAWS,
 NVDA or plain Windows speech.
 
-The games are Auto Race, Baseball, Basketball, Bowling, Brain Baffler,
-Codebreaker, Football, Golf, Gravity, Space Defense, Sub Chase and Tank
-Battle. The beta also has Boxing, Fencing, Hockey, Karate, Ski Slalom, Soccer,
-Street Fighting and Wrestling.
+The games are Auto Race, Baseball, Basketball, Bowling, Boxing, Brain
+Baffler, Codebreaker, Fencing, Football, Golf, Gravity, Hockey, Karate, Ski
+Slalom, Soccer, Space Defense, Street Fighting, Sub Chase, Tank Battle and
+Wrestling.
+
+Sixteen of them are remakes of old LED handhelds. Fencing, Karate, Street
+Fighting and Wrestling are new games in the same style.
 
 ## Download
 
@@ -79,9 +82,9 @@ game does, `stage.py` stops and says how to add it.
 This runs the tests, builds the installer with the latest games, and publishes
 it on GitHub. The notes list the version of every game inside.
 
-A version with a dash, such as `1.1.0-beta.9`, is a beta. It is published as a
+A version with a dash, such as `1.2.0-beta.1`, is a beta. It is published as a
 pre-release, so the latest normal release stays the latest. The next beta is
-`1.1.0-beta.10`, and the finished version is `1.1.0`.
+`1.2.0-beta.2`, and the finished version is `1.2.0`.
 
 Both kinds include whatever is on each game's main branch. Keep unfinished
 changes to a game that is already released on another branch.

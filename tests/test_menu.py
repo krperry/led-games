@@ -55,9 +55,8 @@ def test_every_game_is_complete_and_listed_once():
 def test_the_readme_names_the_games_of_the_menu():
     words = " ".join((HERE / "README.md").read_text("utf-8").split())
     part = words[words.index("The games are"):words.index("## Download")]
-    named = re.split(r", | and ", re.sub(
-        r"The games are |The beta also has |\.", "", part).replace(
-            "Tank Battle ", "Tank Battle, ").strip())
+    part = part[len("The games are "):part.index(".")]
+    named = re.split(r", | and ", part)
     assert sorted(named) == sorted(game["title"] for game in GAMES)
 
 

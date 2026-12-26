@@ -3,6 +3,22 @@
 The version is in `menu.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.1.0, 26 December 2026
+
+- There are now twenty games. New since 1.0.0 are Boxing, Fencing, Hockey,
+  Karate, Ski Slalom, Soccer, Street Fighting and Wrestling.
+- The remakes now play like the original LED handhelds. In 1.0.0 only Football
+  and Baseball did, and those two are unchanged.
+- The different games that were in 1.0.0 are still there. Set Game type to
+  extended in a game's main menu to play them.
+- Fencing, Karate, Street Fighting and Wrestling are not remakes of an old
+  handheld. They are new games in the same style.
+- Word Arcade is now Brain Baffler, with the eight games of the original.
+- The games have one kind of main menu: Play, Game type, the game, Options,
+  High scores, Settings and Help. Baseball and Football keep their own.
+- Escape in any game brings you back to the menu of all the games.
+  Shift+Escape opens the game's own menu.
+
 ## 1.1.0-beta.9, 26 December 2026
 
 - In Boxing and Karate, the practice of windups no longer stops with an error
