@@ -79,7 +79,7 @@ game does, `stage.py` stops and says how to add it.
 This runs the tests, builds the installer with the latest games, and publishes
 it on GitHub. The notes list the version of every game inside.
 
-A version with a dash, such as `1.1.0-beta.5`, is a beta. It is published as a
+A version with a dash, such as `1.1.0-beta.6`, is a beta. It is published as a
 pre-release, so the latest normal release stays the latest. The next beta is
 `1.1.0-beta.6`, and the finished version is `1.1.0`.
 

@@ -3,6 +3,16 @@
 The version is in `menu.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.1.0-beta.6, 25 December 2026
+
+- Ten more games now play like the original handhelds: Auto Race, Bowling,
+  Codebreaker, Golf, Gravity, Ski Slalom, Soccer, Space Defense, Sub Chase and
+  Tank Battle.
+- Play starts the original, with sounds and speech for blind players. One
+  setting turns them off.
+- Speeds, extras and the games of the earlier betas are choices in Options.
+  Hockey, Basketball and Brain Baffler have the same menu now.
+
 ## 1.1.0-beta.5, 25 December 2026
 
 - Hockey now plays like the original of 1978. The Hockey of the earlier betas
