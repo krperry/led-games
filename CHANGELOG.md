@@ -3,6 +3,13 @@
 The version is in `menu.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.1.0-beta.9, 26 December 2026
+
+- In Boxing and Karate, the practice of windups no longer stops with an error
+  when your guard was up before the windup. You hear how early you were.
+- In Fencing, such a guard counts as too early. Until now you heard that you
+  did not guard.
+
 ## 1.1.0-beta.8, 25 December 2026
 
 - The games have one kind of main menu now: Play, Game type, the game,
