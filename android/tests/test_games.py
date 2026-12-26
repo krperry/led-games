@@ -140,7 +140,7 @@ def test_strip_hold_help_and_repeat(play, host, folder, kind):
     if player.app.page != "game":
         return
     player.down(0.5, 0.1)
-    player.step(0.6)
+    player.step(1.1 if folder == "led-football" else 0.6)
     player.up(0.5, 0.1)
     if folder == "led-football":
         assert player.app.paused
@@ -414,6 +414,39 @@ def test_football(play, host):
     host.send("B")
     player.step()
     assert not player.app.running
+
+
+def test_football_is_not_paused_by_accident(play, host):
+    player = open_game(play, "led-football", None)
+    app = player.app
+    for state in ("ready", "live", "dead"):
+        player.game.state = state
+        player.down(0.01, 0.4)           # Android takes this for its Back
+        player.move(0.015, 0.4)
+        player.touch(3, 0.015, 0.4)
+        host.send("B")
+        player.step(0.3)
+        assert player.since() == [pg.K_RIGHT]
+        assert app.running and not app.paused
+    player.game.state = "live"
+    player.tap(0.2, 0.17)                # just below the strip
+    assert player.since() == [pg.K_s]
+    player.down(0.5, 0.1)                # a thumb that rests a little
+    player.step(0.7)
+    player.up(0.5, 0.1)
+    assert not app.paused
+    player.step(5)
+    host.send("B")                       # the Back button still pauses
+    player.step()
+    assert app.paused and app.running
+
+
+def test_a_flick_up_fits_on_the_strip(play):
+    player = open_game(play, "led-football", None)
+    player.down(0.5, 0.12)
+    player.move(0.5, 0.04)               # not 6 millimeters
+    player.up(0.5, 0.04)
+    assert player.since() == [pg.K_F1]
 
 
 def test_baseball_left_side_fits_the_moment(play):

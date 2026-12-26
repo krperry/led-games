@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.Rect
 import android.graphics.RectF
 import android.os.Build
 import android.view.KeyEvent
@@ -69,6 +70,7 @@ class GameView(context: Context, private val send: (String) -> Unit) :
         }
         post {
             boxes = found
+            keepEdges()
             invalidate()
         }
     }
@@ -134,14 +136,31 @@ class GameView(context: Context, private val send: (String) -> Unit) :
                 WindowInsets.Type.systemGestures())
             edgeLeft = edges.left
             edgeRight = edges.right
+            keepEdges()
         }
         return super.onApplyWindowInsets(insets)
+    }
+
+    override fun onSizeChanged(w: Int, h: Int, oldW: Int, oldH: Int) {
+        super.onSizeChanged(w, h, oldW, oldH)
+        keepEdges()
+    }
+
+    /** In a game the thumbs also need the edges, where Android has its Back
+     *  swipe. Android gives up only the lowest 200 dp of each edge; for the
+     *  rest, see back() in gestures.py. Menus have no boxes, and keep Back. */
+    private fun keepEdges() {
+        if (Build.VERSION.SDK_INT < 30) return
+        systemGestureExclusionRects = if (boxes.isEmpty()) emptyList()
+            else listOf(Rect(0, 0, edgeLeft, height),
+                Rect(width - edgeRight, 0, width, height))
     }
 
     private fun touch(event: MotionEvent, index: Int, action: Int) {
         val id = event.getPointerId(index)
         val x = event.getX(index)
-        if (action == DOWN && (x < edgeLeft || x > width - edgeRight))
+        if (action == DOWN && boxes.isEmpty()
+            && (x < edgeLeft || x > width - edgeRight))
             ignored.add(id)              // Android's own Back swipe
         if (id !in ignored)
             send("T $id $action $x ${event.getY(index)} ${event.eventTime}")

@@ -10,7 +10,7 @@ from typing import Any, Callable
 
 import pygame as pg
 
-STRIP = 0.2                              # the top fifth of the screen
+STRIP = 0.15                             # about a centimeter, at the top
 SHIFT = 1                                # pygame's number for left Shift
 
 
@@ -253,7 +253,8 @@ def football(app, g, original):
         "long": Bind(pg.K_k, after=1.0), "2tap": Bind(pg.K_F2),
         **{"2" + way: Bind(bind.key, mod=SHIFT)
            for way, bind in STEP.items()}},
-        {"press": ahead}, "c", repeat=Bind(pg.K_r), stop=Bind(pg.K_p))
+        {"press": ahead}, "c", repeat=Bind(pg.K_r),
+        stop=Bind(pg.K_p, after=1.0))
 
 
 def golf(app, g, original):

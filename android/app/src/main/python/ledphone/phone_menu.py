@@ -124,8 +124,8 @@ class PhoneMenu(menu.Menu):
     def start_practice(self) -> None:
         self.practicing = True
         self.say("Practice. Hold the phone sideways, with a thumb on each "
-                 "side. Make a gesture, and hear its name. The top fifth of "
-                 "the screen is the top strip. Hold it for half a second to "
+                 "side. Make a gesture, and hear its name. The top centimeter "
+                 "of the screen is the top strip. Hold it for half a second to "
                  "stop.")
 
     def show_games(self) -> None:

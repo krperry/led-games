@@ -4,7 +4,7 @@ All twenty LED Games on an Android phone or tablet, played with gestures. The
 games speak by themselves. A keyboard works too, with the same keys as on
 Windows.
 
-This is a test version, `1.1.0-android.11`. It runs on a Pixel 8 Pro, but
+This is a test version, `1.1.0-android.12`. It runs on a Pixel 8 Pro, but
 not every game has been played on it yet.
 
 ## Play
@@ -13,7 +13,8 @@ Hold the phone sideways, with a thumb on each side.
 
 - **Left side:** move
 - **Right side:** act: shoot, punch, start
-- **Top strip,** the top fifth of the screen: ask questions, get help, or stop
+- **Top strip,** the top centimeter of the screen: ask questions, get
+  help, or stop
 
 In every game, **flick down on the top strip** to hear the gestures of that
 game and what they do. The game stops while you read. On a keyboard it is F9.
@@ -136,7 +137,7 @@ repository: without it nobody can update the app. Put a file
 4. Publish it on GitHub as a pre-release, with a tag that starts with
    `android-v`. So the Windows release stays the latest:
 
-       gh release create android-v1.1.0-android.11 PATH_TO_APK --prerelease
+       gh release create android-v1.1.0-android.12 PATH_TO_APK --prerelease
 
 An app signed with the release key cannot replace one from `installDebug`, or
 the other way around. Uninstall the old one first.

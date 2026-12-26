@@ -28,8 +28,8 @@ android {
         applicationId = "com.blinksoft.ledgames"
         minSdk = 26
         targetSdk = 36
-        versionCode = 11
-        versionName = "1.1.0-android.11"
+        versionCode = 12
+        versionName = "1.1.0-android.12"
         testInstrumentationRunner = "com.blinksoft.ledgames.TwoFingers"
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
     }

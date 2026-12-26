@@ -17,7 +17,7 @@ areas and no small buttons to find:
 - **Left side:** move. This is the arrow keys.
 - **Right side:** act. This is the Space bar and the other action keys.
 - **Top strip:** ask. This is the question keys, help and the menu. It is the
-  top fifth of the screen, along the whole edge.
+  top centimeter of the screen, along the whole edge.
 
 A gesture may start anywhere in its area. Both thumbs work at the same time,
 so you can walk and guard together. An option swaps left and right.
@@ -56,7 +56,8 @@ below lists its questions in order, the most urgent first.
 Anywhere:
 
 - Android's Back: close the game, back to the list of games. In Football it
-  pauses first (Escape)
+  pauses first (Escape). If your Back is a swipe from the edge, it works only
+  in the upper part of the screen, because the thumbs need the lower part
 - While a shot or swing is held, slide that finger onto the top strip and
   lift: take it back, with no shot
 - A phone call or leaving the app: the game stops, as it does now when its
@@ -273,12 +274,13 @@ For a secret code, the player who types should wear headphones.
   with an arrow)
 - Left side, two-finger tap: also hear the rows beside you, on or off (F2)
 - Left side, tap when the game is over: back to the menu (Enter)
-- Top strip, hold: pause, and hold again to go on (P)
+- Top strip, hold for one second: pause, and hold again to go on (P)
 - Questions: score and time (C). As now, it also sets up the next play, and
   does nothing during a play.
 
 Football has no game menu, and Escape loses the game. So the strip pauses
-here, and Back pauses first and closes only when pressed again.
+here, and Back pauses first and closes only when pressed again. A Back swipe
+from the edge counts as a flick until the game is paused or over.
 
 ## Golf
 

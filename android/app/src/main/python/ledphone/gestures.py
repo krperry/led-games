@@ -25,7 +25,8 @@ SLIDE = 0.2                  # a finger that rests this long feels its way
 LISTEN = 0.08                # before a key on the screen says its name
 THREE = 0.5                  # and the third finger this much later
 PAIR = 0.25                  # the second finger may come this much later
-HOLD_STRIP = 0.5
+LOW = 0.6                    # the strip is low, so a flick there is shorter
+EDGE = 1.5                   # Back so soon after a lost finger was a flick
 QUIET = 4.0                  # then the questions start from the first again
 CANCELS = "Taken back."
 
@@ -92,6 +93,7 @@ class Engine:
         self.looked = 0.0
         self.app = None
         self.back_at: float | None = None
+        self.edge: tuple[float, Touch] | None = None  # lost to a Back swipe
 
     # ---- what comes out --------------------------------------------------
     def down(self, key: int, mod: int = 0) -> None:
@@ -181,13 +183,26 @@ class Engine:
         """Android's Back: Escape. In a menu, only back to the last page."""
         layout = self.layout()
         app = self.app
-        if layout.menu or getattr(app, "practicing", False):
+        edge, self.edge = self.edge, None
+        if edge and time.monotonic() - edge[0] < EDGE and not layout.menu \
+                and self.folder == "led-football" and not app.paused \
+                and app.game.state != "over":
+            self.edge_flick(edge[1])     # a thumb at the edge, not Back
+        elif layout.menu or getattr(app, "practicing", False):
             self.down(pg.K_ESCAPE, SHIFT)
         elif self.folder == "led-football" and app.game.state == "live" \
                 and not app.paused:
             self.down(pg.K_p)            # Escape would lose the game
         else:
             self.down(pg.K_ESCAPE)
+
+    def edge_flick(self, touch: Touch) -> None:
+        """Android took this flick for its Back swipe. Do it after all."""
+        dx, dy = (touch.now[i] - touch.first[i] for i in (0, 1))
+        if touch.state == "new" and (dx or dy):
+            bind = touch.zone.binds.get(direction(dx, dy))
+            if bind:
+                self.start(bind)
 
     def forget(self) -> None:
         """Every finger is off the screen, and nothing is done."""
@@ -199,6 +214,11 @@ class Engine:
     def flick(self) -> float:
         """How far a finger must go, in pixels."""
         return phone.FLICKS[self.settings["Flick length"]] * self.screen.mm
+
+    def reach(self, touch: Touch) -> float:
+        """The same for this finger."""
+        low = touch.strip and not touch.layout.menu
+        return self.flick * (LOW if low else 1)
 
     def part(self, x: float, y: float) -> tuple[float, float]:
         """A place as parts of the screen, from 0 to 1."""
@@ -312,7 +332,7 @@ class Engine:
     def move_flick(self, touch: Touch, when: float) -> None:
         dx = touch.now[0] - touch.anchor[0]
         dy = touch.now[1] - touch.anchor[1]
-        if math.hypot(dx, dy) < self.flick:
+        if math.hypot(dx, dy) < self.reach(touch):
             return
         way = direction(dx, dy)
         if touch.zone.turn:
@@ -342,7 +362,7 @@ class Engine:
             return
         dx, dy = (sum(touch.now[i] - touch.anchor[i]
                       for touch in pair.touches) / len(pair.touches) for i in (0, 1))
-        if math.hypot(dx, dy) < self.flick:
+        if math.hypot(dx, dy) < self.reach(pair.touches[0]):
             return
         pair.way = direction(dx, dy)
         if pair.touches[0].zone.name == "speech" \
@@ -397,6 +417,9 @@ class Engine:
         touch = self.touches.pop(number, None)
         if touch is None:
             return
+        if not touch.strip:
+            touch.now = x, y
+            self.edge = time.monotonic(), touch
         if touch.strip and touch.state == "new":
             # A flick down from the very edge also shows the status bar.
             if y - touch.first[1] > self.flick / 4:
@@ -578,7 +601,7 @@ class Engine:
             if age >= SLIDE:
                 self.feel_menu(touch)
         elif touch.strip:
-            if age >= HOLD_STRIP:
+            if age >= touch.layout.stop.after:
                 touch.state = "done"
                 self.start(touch.layout.stop)
         elif touch.zone.keys:
