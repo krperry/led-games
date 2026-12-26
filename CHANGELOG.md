@@ -3,6 +3,12 @@
 The version is in `menu.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.1.0-beta.7, 25 December 2026
+
+- Boxing now plays like Coleco's Head to Head Electronic Boxing of 1981. Two
+  people can box each other at one keyboard. The matches of the earlier betas
+  are choices in Options.
+
 ## 1.1.0-beta.6, 25 December 2026
 
 - Ten more games now play like the original handhelds: Auto Race, Bowling,

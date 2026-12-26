@@ -12,7 +12,7 @@
   "about": "Ten pins. Roll, and curve into the pocket.",
   "repo": "https://github.com/krperry/led-bowling.git"},
  {"folder": "led-boxing", "title": "Boxing",
-  "about": "Step in, score and guard in a ring of lights.",
+  "about": "Ten rounds. Step in, punch and block.",
   "beta": true,
   "repo": "https://github.com/krperry/led-boxing.git"},
  {"folder": "led-word-arcade", "title": "Brain Baffler",
