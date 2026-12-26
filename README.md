@@ -18,6 +18,9 @@ Fighting and Wrestling are new games in the same style.
 - [All releases](https://github.com/krperry/led-games/releases), with the betas
   marked "Pre-release". A beta has new games to try before they are finished.
   It installs beside the normal LED Games as "LED Games Beta".
+- **Android:** a test version for phones is on the same page. Look for "LED
+  Games for Android". The [Android page](android/README.md) tells how to
+  play.
 
 ## The menu
 
@@ -52,6 +55,25 @@ If Inno Setup is not in `C:\tools\Inno Setup 6`, change the path in
 
 "The latest" is what is on each game's main branch on GitHub. Push a change to
 a game before you build, or it will not be included.
+
+## Build the Android app
+
+You need Git, PowerShell 7, [uv](https://docs.astral.sh/uv/), Java 17 or
+newer, and the Android SDK with platform 36. Android Studio has the last two.
+From this folder:
+
+    pwsh -File update.ps1
+    uv python install 3.13
+    cd android
+    ./gradlew assembleDebug
+
+`update.ps1` gets the latest games. The app is then
+`android/app/build/outputs/apk/debug/app-debug.apk`. If the build does not
+find the Android SDK, open the `android` folder in Android Studio once.
+
+With a phone connected and USB debugging on, `./gradlew installDebug` puts the
+app on it. The [Android page](android/README.md) has more: how to test, how it
+works, and how to sign and publish a release.
 
 ## The games are not in this repository
 
@@ -98,6 +120,7 @@ changes to a game that is already released on another branch.
 - `stage.py`: gets the games ready to be packed
 - `build.ps1` and `installer.iss`: make the program and its installer
 - `make_icon.py`: makes the icon
+- `android/`: the Android app
 - `tests/`: run with `uv run pytest tests`
 
 All the games share one copy of Python and its libraries, which is why the

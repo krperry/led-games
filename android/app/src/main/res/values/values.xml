@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LED Games</string>
+    <string name="helper_name">LED Games touch helper</string>
+    <string name="helper_summary">Optional: fast gestures in LED Games with TalkBack</string>
+    <string name="helper_about">You do not need this to play with TalkBack. It lets your touches go straight to LED Games while TalkBack is on, so you can use the fast gestures of the games in place of buttons. It works only while LED Games is in front. It cannot read your screen, and it changes nothing in other apps.</string>
+    <style name="Games" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="27" xmlns:tools="http://schemas.android.com/tools">shortEdges</item>
+    </style>
+</resources>
