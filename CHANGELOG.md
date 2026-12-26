@@ -3,6 +3,19 @@
 The version is in `menu.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.1.0-beta.8, 25 December 2026
+
+- The games have one kind of main menu now: Play, Game type, the game,
+  Options, High scores, Settings and Help. Only Baseball and Football keep
+  their own.
+- Play starts the chosen game at once.
+- Game type is original or extended. Extended has the newer games. The line
+  after it chooses a game of that type, if there is more than one, and
+  Options has only the options of that type.
+- Fencing, Karate, Street Fighting and Wrestling have no original yet, so they
+  have no Game type.
+- In Gravity, choose Juggling, Coin Drop or Docking in the menu.
+
 ## 1.1.0-beta.7, 25 December 2026
 
 - Boxing now plays like Coleco's Head to Head Electronic Boxing of 1981. Two
