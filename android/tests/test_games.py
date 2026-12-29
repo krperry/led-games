@@ -10,8 +10,8 @@ from ledphone import layouts
 from ledphone import reader
 from conftest import FOLDERS
 
-ONLY_NEW = {"led-fencing", "led-karate", "led-street-fighting",
-            "led-wrestling"}
+ONLY_NEW = {"led-fencing", "led-karate", "led-lantern",
+            "led-street-fighting", "led-wrestling"}
 NO_TYPES = {"led-football", "led-baseball"}
 KINDS = [(folder, kind) for folder in FOLDERS
          for kind in ([True, False] if folder not in ONLY_NEW | NO_TYPES
@@ -298,6 +298,7 @@ TABLE = [
     ("led-karate", None, STEPS, {
         "tap": pg.K_SPACE, "right": pg.K_v, "2up": pg.K_e, "2down": pg.K_q,
         **FIGHT}),
+    ("led-lantern", None, STEPS, {"tap": pg.K_SPACE}),
     ("led-ski-slalom", True, {"left": pg.K_LEFT, "right": pg.K_RIGHT},
      {"up": pg.K_UP, "down": pg.K_DOWN, "tap": pg.K_SPACE}),
     ("led-ski-slalom", False, {"left": pg.K_LEFT, "right": pg.K_RIGHT},
@@ -357,6 +358,23 @@ def test_walk_and_change_direction_without_lifting(play):
     assert player.since() == [pg.K_SPACE, pg.K_RIGHT, pg.K_UP, pg.K_x]
     player.up(x, y)
     assert player.app.held == []
+
+
+def test_two_fingers_find_the_target_while_the_other_thumb_shoots(play):
+    player = open_game(play, "led-lantern", None)
+    player.tap(*R)
+    for _ in range(100):
+        player.app.update(0.05)
+        if player.game.state == "live":
+            break
+    assert "with two fingers" in player.app.what_to_do()
+    player.two(*L, lift=False)
+    assert player.game.held == {"track"}
+    player.down(*R, 2)
+    assert player.game.held == {"track", "fire"}
+    player.up(*R, 2)
+    player.up(*L, 0)
+    assert not player.game.held
 
 
 def test_a_shot_is_held_and_can_be_taken_back(play, host):

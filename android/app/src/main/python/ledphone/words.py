@@ -113,8 +113,8 @@ def order(verb: str, found, layout: Layout) -> str:
     if zone == "question":
         return f"flick right {gesture} on the top strip"
     two, way = gesture[0] == "2", gesture.lstrip("2")
-    if way in ("press", "tap", "long"):
-        words = {"press": "press", "tap": "tap", "long": "hold"}[way]
+    if way in ("press", "tap", "long", "hold"):
+        words = {"press": "press", "tap": "tap"}.get(way, "hold")
         if verb == "hold" and way == "press":
             words = "press and hold"
     else:
@@ -132,7 +132,8 @@ def thing(found, layout: Layout) -> str:
     if zone == "question":
         return (f"flicking right {gesture} on the top strip")
     two, way = gesture[0] == "2", gesture.lstrip("2")
-    words = {"press": "press", "tap": "tap", "long": "hold"}.get(
+    words = {"press": "press", "tap": "tap", "long": "hold",
+             "hold": "hold"}.get(
         way, f"flick {way}")
     return f"a {'two-finger ' * two}{words}{place(zone, layout, 'of')}"
 

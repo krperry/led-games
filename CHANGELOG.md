@@ -3,6 +3,20 @@
 The version is in `menu.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.2.0-beta.1, 29 December 2026
+
+- There are now twenty-one games. The new one is Lantern. You fly a small tug
+  through a dark field, crack humming geodes, catch sparks, and watch for
+  moths. Play it by sight or by ear.
+- Lantern has an endless drift, a flight through eight sectors, a game for
+  two, practice, and three levels. A game controller works in it too.
+- Settings in every game has a new line, Game sounds. Three kinds of sound can
+  now each be on or off: the opening announcement, the sounds for blind
+  players, and the game sounds. Turning one off never changes the other two.
+- In the extended games of Codebreaker, Gravity, Space Defense and Brain
+  Baffler, a few more sounds count as game sounds, such as the one for ten in
+  a row. You hear them without the sounds for blind players.
+
 ## 1.1.0, 26 December 2026
 
 - There are now twenty games. New since 1.0.0 are Boxing, Fencing, Hockey,

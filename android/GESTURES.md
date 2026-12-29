@@ -1,8 +1,8 @@
 # Gestures for LED Games on Android
 
-How to play all twenty games on a phone with no keyboard, by ear or by sight.
-Each gesture stands for a key that the game already has, so the rules of the
-games do not change. The key is given in brackets.
+How to play all twenty-one games on a phone with no keyboard, by ear or by
+sight. Each gesture stands for a key that the game already has, so the rules
+of the games do not change. The key is given in brackets.
 
 This page is also in the app, where it is read aloud. In any game, **flick
 down on the top strip** to hear the gestures of that game.
@@ -367,6 +367,16 @@ Extended:
   moves (E, Q)
 - Questions: opponent (L), what both are doing and energy (P), score (S),
   time (T), numbers (K)
+
+## Lantern
+
+- Left side, flick left or right and hold: turn (Left, Right Arrow)
+- Left side, flick up and hold: push the way you face (Up Arrow)
+- Left side, flick down and hold: brake (Down Arrow)
+- Left side, hold two fingers: turn toward the nearest target by itself (F)
+- Right side, press: start, then shoot. Hold to go on shooting (Space bar)
+- Questions: what is near (D), sparks (G), hull (E), how you drift (L), score
+  (S), numbers (K)
 
 ## Ski Slalom
 

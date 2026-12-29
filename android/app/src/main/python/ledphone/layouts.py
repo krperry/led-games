@@ -316,6 +316,10 @@ def karate(app, g, original):
         "2down": Bind(pg.K_q)}, "lpstk")
 
 
+def lantern(app, g, original):
+    return halves({**WALK, "2hold": Bind(pg.K_f, True)}, PRESS, "dgelsk")
+
+
 def ski_slalom(app, g, original):
     if original:
         return halves(SIDES, {"tap": SPACE, **arrows(False, "up down")},
@@ -381,6 +385,7 @@ GAMES = {
     "led-codebreaker": codebreaker, "led-fencing": fencing,
     "led-football": football, "led-golf": golf, "led-gravity": gravity,
     "led-hockey": hockey, "led-karate": karate,
+    "led-lantern": lantern,
     "led-ski-slalom": ski_slalom, "led-soccer": soccer,
     "led-space-defense": space_defense,
     "led-street-fighting": street_fighting, "led-sub-chase": sub_chase,

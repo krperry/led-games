@@ -5,12 +5,12 @@ and play. It is made for blind and sighted players alike, and works with JAWS,
 NVDA or plain Windows speech.
 
 The games are Auto Race, Baseball, Basketball, Bowling, Boxing, Brain
-Baffler, Codebreaker, Fencing, Football, Golf, Gravity, Hockey, Karate, Ski
-Slalom, Soccer, Space Defense, Street Fighting, Sub Chase, Tank Battle and
-Wrestling.
+Baffler, Codebreaker, Fencing, Football, Golf, Gravity, Hockey, Karate,
+Lantern, Ski Slalom, Soccer, Space Defense, Street Fighting, Sub Chase, Tank
+Battle and Wrestling.
 
-Sixteen of them are remakes of old LED handhelds. Fencing, Karate, Street
-Fighting and Wrestling are new games in the same style.
+Sixteen of them are remakes of old LED handhelds. Fencing, Karate, Lantern,
+Street Fighting and Wrestling are new games in the same style.
 
 ## Download
 

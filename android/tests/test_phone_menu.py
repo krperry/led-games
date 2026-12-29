@@ -31,7 +31,7 @@ def go_to(player, title):
 
 def test_start_a_game_and_come_back(menu, host):
     app = menu.app
-    assert app.items[-1] == "Quit" and len(app.items) == 25
+    assert app.items[-1] == "Quit" and len(app.items) == 26
     menu.flick(0.5, 0.5, "right")
     assert host.said[-1].startswith("Baseball")
     double_tap(menu)

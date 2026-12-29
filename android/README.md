@@ -1,7 +1,7 @@
 # LED Games for Android
 
-All twenty LED Games on an Android phone or tablet, played with gestures. The
-games speak by themselves. A keyboard works too, with the same keys as on
+All twenty-one LED Games on an Android phone or tablet, played with gestures.
+The games speak by themselves. A keyboard works too, with the same keys as on
 Windows.
 
 This is a test version, `1.1.0-android.12`. It runs on a Pixel 8 Pro, but
