@@ -59,6 +59,11 @@ def stage_game(source: Path, target: Path) -> set[str]:
         py_compile.compile(
             str(copy), dfile=f"{source.name}/{script.name}", doraise=True,
             invalidation_mode=py_compile.PycInvalidationMode.UNCHECKED_HASH)
+    # Card Table has games of its own inside.
+    for game in sorted(source.glob("games/*/main.py")):
+        inside = target / "games" / game.parent.name
+        imports |= stage_game(game.parent, inside)
+        shutil.copyfile(game.parent / "table.json", inside / "table.json")
     return imports
 
 

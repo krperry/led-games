@@ -88,11 +88,12 @@ def test_arrows_go_around(app):
 
 def test_letters_go_through_the_games_that_start_with_them(app):
     heard = []
-    for _ in range(6):
+    for _ in range(9):
         app.key(pygame.K_s)
         heard.append(app.items[app.choice])
-    assert heard == ["Ski Slalom", "Soccer", "Space Defense",
-                     "Street Fighting", "Sub Chase", "Ski Slalom"]
+    assert heard == ["Ski Slalom", "Soccer", "Soccer Advanced", "Solitaire",
+                     "Space Defense", "Spades", "Street Fighting",
+                     "Sub Chase", "Ski Slalom"]
 
 
 def test_a_letter_with_no_game_does_nothing(app):
@@ -149,7 +150,9 @@ def test_a_game_that_cannot_start_is_announced(app):
 def test_every_line_can_be_clicked(app):
     area = app.picture_area()
     for line in range(len(GAMES)):
-        y = menu.BOARD.y + 8 + line * menu.ROW + 10
+        app.choice = line                # a long menu scrolls to it
+        row = line - app.first_row()
+        y = menu.BOARD.y + 8 + row * menu.ROW + 10
         app.click((area.x + 300 * area.w // menu.WIDTH,
                    area.y + y * area.h // menu.HEIGHT + 1))
         assert app.started[-1] == GAMES[line]["folder"]
@@ -162,10 +165,11 @@ def test_quit(app):
     assert not app.running
 
 
-def test_the_whole_menu_fits_and_draws(app):
-    assert len(app.items) <= menu.ROWS or app.first_row() == 0
+def test_the_menu_scrolls_and_draws(app):
     app.say(menu.KEYS)
-    app.draw()
+    for app.choice in range(len(app.items)):
+        assert 0 <= app.choice - app.first_row() < menu.ROWS
+        app.draw()
 
 
 def make_game(folder, line):
@@ -186,6 +190,30 @@ def test_staging_a_game(tmp_path):
     text = (tmp_path / "out" / "main.py").read_text()
     assert "ASSETS = Path(__file__).parent" in text
     assert not (tmp_path / "out" / "make_icon.py").exists()
+
+
+def test_staging_a_table_with_games_inside(tmp_path):
+    source = make_game(tmp_path / "led-x", "")
+    inside = make_game(source / "games" / "led-y", "import wave")
+    (inside / "table.json").write_text("{}")
+    assert "import wave" in stage.stage_game(source, tmp_path / "out")
+    copy = tmp_path / "out" / "games" / "led-y"
+    assert (copy / "main.py").is_file() and (copy / "table.json").is_file()
+
+
+def test_only_the_card_table_keeps_its_escape(monkeypatch, tmp_path):
+    import main
+    monkeypatch.setattr(main, "GAMES", tmp_path)
+    monkeypatch.setattr(sys, "path", sys.path[:])
+    monkeypatch.setattr(sys, "argv", sys.argv[:])
+    monkeypatch.setitem(sys.modules, "__main__", sys.modules["__main__"])
+    changed = []
+    monkeypatch.setattr(main, "leave_with_escape", changed.append)
+    for folder in ("led-card-table", "led-war"):
+        (tmp_path / folder).mkdir()
+        (tmp_path / folder / "main.py").write_text("")
+        main.run_game(folder, [])
+    assert len(changed) == 1
 
 
 def test_staging_stops_at_an_unknown_use_of_meipass(tmp_path):

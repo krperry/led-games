@@ -1,6 +1,6 @@
 """The menu of all games on the phone, and the lists of this app."""
 import pytest
-from conftest import MM, REPO, H, Player, W
+from conftest import FOLDERS, MM, REPO, H, Player, W
 
 from ledphone import guide
 from ledphone import phone
@@ -11,7 +11,9 @@ def menu(host, monkeypatch):
     monkeypatch.syspath_prepend(str(REPO))
     from ledphone import gestures
     from ledphone import phone_menu
-    app = phone_menu.PhoneMenu(phone_menu.menu.installed_games(REPO))
+    app = phone_menu.PhoneMenu([       # those that the phone gets
+        game for game in phone_menu.menu.installed_games(REPO)
+        if game["folder"] in FOLDERS])
     gestures.engine.__init__("")
     host.send(f"S {W} {H} {MM} 480 0 1.2")
     player = Player(app, gestures.engine, host)
@@ -222,6 +224,6 @@ def test_help_page(play, host):
 
 
 def test_lines_are_short_enough_to_hear():
-    for folder in guide.TITLES:
+    for folder in FOLDERS:
         for line in guide.lines(folder):
             assert len(line) < 330, line

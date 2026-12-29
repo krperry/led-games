@@ -4,13 +4,22 @@ All the LED games in one place. Install it once, choose a game from the menu,
 and play. It is made for blind and sighted players alike, and works with JAWS,
 NVDA or plain Windows speech.
 
-The games are Auto Race, Baseball, Basketball, Bowling, Boxing, Brain
-Baffler, Codebreaker, Fencing, Football, Golf, Gravity, Hockey, Karate,
-Lantern, Ski Slalom, Soccer, Space Defense, Street Fighting, Sub Chase, Tank
-Battle and Wrestling.
+The games are Auto Race, Backgammon, Baseball, Basketball, Basketball
+Advanced, Blackjack, Bowling, Boxing, Brain Baffler, Brick Bounce, Bridge,
+Card Table, Checkers, Chess, Codebreaker, Crazy Eights, Cribbage, Darts,
+Fencing, Football, Football Advanced, Gin Rummy, Go Fish, Golf, Gravity,
+Hearts, Hockey, Karate, Lantern, Maze, Memory Match, Merlin, Peg Jump,
+Pinball, Poker, Reversi, Ski Slalom, Soccer, Soccer Advanced, Solitaire, Space
+Defense, Spades, Street Fighting, Sub Chase, Tank Battle, Tennis, War and
+Wrestling.
 
-Sixteen of them are remakes of old LED handhelds. Fencing, Karate, Lantern,
-Street Fighting and Wrestling are new games in the same style.
+Most of them play like old LED handhelds and game computers, and have newer
+games too. Card Table, Crazy Eights, Fencing, Hearts, Karate, Lantern,
+Solitaire, Spades, Street Fighting, War and Wrestling are new games in the
+same style.
+
+The twenty-seven games that came after Lantern are only in the betas so far,
+and not yet in the Android app.
 
 ## Download
 
@@ -33,6 +42,9 @@ Street Fighting and Wrestling are new games in the same style.
 In a game, Escape closes it and brings you back to this menu. Shift+Escape
 does what Escape does when the game is installed by itself, such as open its
 own menu. F1 is the game's own help.
+
+Card Table is a menu of card games itself, so Escape works there as it does
+alone: it goes back one step at a time, and closes the table at the end.
 
 High scores and settings are the same ones that a game uses when it is
 installed by itself, so nothing is lost by changing to LED Games.

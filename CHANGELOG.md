@@ -3,6 +3,31 @@
 The version is in `menu.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.2.0-beta.2, 29 December 2026
+
+- There are now forty-eight games. Twenty-seven are new, and all of them can be
+  played by sight or by ear.
+- Football Advanced, Basketball Advanced and Soccer Advanced play like the
+  second handhelds of these sports, with passes and a team-mate. Their
+  extended games have a bigger field. Football, Basketball and Soccer stay as
+  they were.
+- Like old handhelds and game computers: Backgammon, Blackjack, Brick Bounce,
+  Bridge, Checkers, Chess, Cribbage, Darts, Gin Rummy, Go Fish, Maze, Memory
+  Match, Merlin, Peg Jump, Pinball, Poker, Reversi and Tennis. Set Game type to
+  extended for their newer games.
+- Peg Jump has many extended boards: rectangles up to 10 by 9, three kinds of
+  plus, a diamond, triangles, a hexagon and a star.
+- In all games of Checkers and Chess you can move without typing. Go to a man
+  with the arrows, pick it up with Space, and put it down with Space.
+- When you must jump in Checkers, the focus goes to a man that can jump.
+- New games in the same style: Crazy Eights, Hearts, Solitaire (Klondike,
+  FreeCell and Spider), Spades and War.
+- Card Table has all twelve card games in one place, with players, favorites
+  and one set of settings. A game can be set aside while you play another. Its
+  Escape key goes back one step at a time.
+- The opening announcements fit everybody. They no longer talk about listening.
+- The new games are not in the Android app yet.
+
 ## 1.2.0-beta.1, 29 December 2026
 
 - There are now twenty-one games. The new one is Lantern. You fly a small tug

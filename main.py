@@ -9,6 +9,8 @@ import sys
 import types
 from pathlib import Path
 
+# A menu of games itself. There Escape goes back one step at a time.
+KEEP_ESCAPE = ("led-card-table",)
 HERE = Path(__file__).resolve().parent
 GAMES = HERE / "games"
 
@@ -33,7 +35,8 @@ def leave_with_escape(pygame) -> None:
 def run_game(folder: str, arguments: list[str]) -> None:
     """Become a game: run its main.py as if it had been started itself."""
     import pygame
-    leave_with_escape(pygame)
+    if folder not in KEEP_ESCAPE:
+        leave_with_escape(pygame)
     script = GAMES / folder / "main.py"
     sys.argv = [str(script), *arguments]
     sys.path.insert(0, str(script.parent))      # its modules before ours
