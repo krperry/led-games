@@ -3,6 +3,13 @@
 The version is in `menu.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.2.1, 30 December 2026
+
+This repairs two crashes. Nothing else in the games has changed since 1.2.0.
+
+- Maze: the last step of a turn in a race no longer ends the game.
+- Reversi: pressing Minus in the practice no longer ends the game.
+
 ## 1.2.0, 30 December 2026
 
 This has the same games and the same program as 1.2.0-beta.3.
