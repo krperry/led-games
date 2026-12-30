@@ -46,8 +46,9 @@ def test_versions_match():
 
 def test_every_game_is_complete_and_listed_once():
     for game in GAMES:
-        assert set(game) - {"beta"} == {"folder", "title", "about", "repo"}
+        assert set(game) - {"beta", "android"} == {"folder", "title", "about", "repo"}
         assert game.get("beta", True) is True
+        assert game.get("android", False) is False
         assert re.fullmatch(r"led-[a-z-]+", game["folder"])
     assert len({game["folder"] for game in GAMES}) == len(GAMES)
 

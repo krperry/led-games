@@ -2,15 +2,18 @@
 
 Copies what each game needs to run from games/ to build/stage/, and writes
 build/games_imports.py, which tells PyInstaller the modules they import. It
-also writes build/games.json, the list of the games in this build.
+also writes build/games.json, the list of the games in this build, and adds
+the part about game controllers to the help page of each game.
 """
 import ast
 import json
 import py_compile
 import re
 import shutil
+import subprocess
 import sys
 import tomllib
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -67,6 +70,19 @@ def stage_game(source: Path, target: Path) -> set[str]:
     return imports
 
 
+def add_controller_help(folders: list[Path]) -> None:
+    """Each game in a Python of its own, some at the same time."""
+    def work(folder: Path) -> str:
+        done = subprocess.run(
+            [sys.executable, str(HERE / "gamepad_help.py"), folder.name,
+             str(folder)], capture_output=True, text=True)
+        return f"{folder.name}: {done.stderr}" if done.returncode else ""
+    with ThreadPoolExecutor(6) as pool:
+        problems = [each for each in pool.map(work, folders) if each]
+    if problems:
+        raise SystemExit("No controller help for " + "\n".join(problems))
+
+
 def main() -> None:
     stage = HERE / "build" / "stage"
     if stage.exists():
@@ -85,6 +101,10 @@ def main() -> None:
             raise SystemExit(f"{game['folder']} needs {', '.join(missing)}. "
                              "Run: uv add " + " ".join(missing))
         imports |= stage_game(source, stage / game["folder"])
+    pages = [stage / game["folder"] for game in games]
+    pages += sorted(path.parent for path in
+                    stage.glob("*/games/*/main.py"))
+    add_controller_help(pages)
     (HERE / "build" / "games.json").write_text(
         json.dumps(games, indent=1) + "\n", encoding="utf-8")
     (HERE / "build" / "games_imports.py").write_text(

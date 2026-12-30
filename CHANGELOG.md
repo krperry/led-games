@@ -3,6 +3,27 @@
 The version is in `menu.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.2.0-beta.3, 30 December 2026
+
+- Every game can be played with a game controller. It works as soon as you
+  connect it, in the menus too. The keyboard works as before.
+- The directional pad and the left stick do what the arrow keys do, so games
+  like Football play with the pad, as on the handhelds.
+- The right stick goes through the questions and actions that have no button
+  of their own, and says each one. Press the stick to do it.
+- In games where you type, such as Codebreaker and Word Arcade, left and right
+  choose a character, and A types it.
+- The help of each game has a new part, Game controller, and the Help menu has
+  a new page, Controller buttons. Both tell what each button and stick does in
+  that game.
+- The controller vibrates with hits, goals, tackles and more. The line
+  Controller vibration, at the end of the menu of all games and in the
+  settings of each game, turns it off.
+- All of this also works in each game when it is installed by itself.
+- When a controller is disconnected, a running game stops and waits.
+- Maze: Enter on the map no longer ends the game at a cell that nobody has
+  visited.
+
 ## 1.2.0-beta.2, 29 December 2026
 
 - There are now forty-eight games. Twenty-seven are new, and all of them can be

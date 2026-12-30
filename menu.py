@@ -6,7 +6,7 @@ from typing import Any, Callable
 
 import pygame
 
-VERSION = "1.2.0-beta.2"          # keep the same as pyproject.toml
+VERSION = "1.2.0-beta.3"          # keep the same as pyproject.toml
 NAME = "LED Games Beta" if "-" in VERSION else "LED Games"
 WIDTH, HEIGHT = 1200, 900
 BLACK, WHITE, YELLOW = (10, 9, 12), (244, 244, 240), (255, 214, 64)
@@ -14,10 +14,14 @@ CASE, TRIM, BLUE = (38, 44, 58), (120, 170, 210), (24, 74, 150)
 BOARD = pygame.Rect(40, 106, 1120, 624)
 ROW, ROWS = 28, 22                # menu line height, lines shown
 QUIT = "Quit"
+VIBRATION = "Controller vibration"        # as in gamepad.py
 KEYS = ("Press Up or Down Arrow to choose a game, or the first letter of its "
         "name. Press Enter to play. When you leave a game you come back here."
         " In a game, F1 is help and Escape comes back here. "
-        "Escape closes this menu.")
+        "Escape closes this menu. "
+        "With a game controller, use the directional pad or the left stick, "
+        "A to play and B to go back. The help of each game tells what the "
+        "other buttons do.")
 HINT = ("Up and Down: move   Letter: jump   Enter: play   F1: help   "
         "Esc: quit")
 
@@ -41,9 +45,12 @@ def make_speaker() -> tuple[Callable]:
 
 class Menu:
     def __init__(self, games: list[dict], start: Callable[[str], Any],
-                 speaker: Callable):
+                 speaker: Callable, vibration: Any = None):
+        """vibration: the switch of gamepad.py, if controllers are used."""
         self.games, self.start, self.speaker = games, start, speaker
-        self.items = [game["title"] for game in games] + [QUIT]
+        self.vibration = vibration
+        self.items = [game["title"] for game in games]
+        self.items += [VIBRATION] * bool(vibration) + [QUIT]
         self.choice = 0
         self.playing: Any = None         # the process of the game
         self.message = ""
@@ -71,10 +78,15 @@ class Menu:
     # ---- speech ----------------------------------------------------------
     def line(self) -> str:
         """The chosen line, with what the game is about."""
-        if self.choice == len(self.games):
+        if self.choice == len(self.items) - 1:
             return QUIT
+        if self.choice == len(self.games):
+            return self.vibration_text()
         game = self.games[self.choice]
         return f"{game['title']}. {game['about']}"
+
+    def vibration_text(self) -> str:
+        return f"{VIBRATION}: {'on' if self.vibration.on else 'off'}"
 
     def say(self, text: str) -> None:
         self.pending = None
@@ -106,6 +118,8 @@ class Menu:
             self.choose()
         elif key == pygame.K_F1:
             self.say(KEYS)
+        elif key == pygame.K_BACKSPACE:
+            self.say(self.message)
         elif key == pygame.K_HOME:
             self.go_to(0)
         elif key == pygame.K_END:
@@ -131,8 +145,12 @@ class Menu:
                 return
 
     def choose(self) -> None:
-        if self.choice == len(self.games):
+        if self.choice == len(self.items) - 1:
             self.running = False
+            return
+        if self.choice == len(self.games):
+            self.vibration.switch()
+            self.say(self.vibration_text())
             return
         game = self.games[self.choice]
         try:
@@ -210,6 +228,7 @@ class Menu:
 
     def draw(self) -> None:
         view = (self.window.get_size(), self.choice, self.message,
+                self.vibration and self.vibration.on,
                 bool(self.playing))
         if view == self.drawn:
             return
@@ -230,6 +249,8 @@ class Menu:
                 pygame.draw.rect(self.screen, BLUE, bar, border_radius=6)
                 pygame.draw.rect(self.screen, YELLOW, bar, 3,
                                  border_radius=6)
+            if item == VIBRATION:
+                item = self.vibration_text()
             image = self.font(24, chosen).render(item, True, WHITE)
             self.screen.blit(image, (BOARD.x + 40, y))
         self.caption(self.message, 750)
@@ -272,6 +293,10 @@ def self_test(here: Path, path: str) -> bool:
         menu = Menu(games, lambda folder: None, lambda text, interrupt: None)
         menu.draw()
         lines.append(f"ok menu: {len(games)} games")
+        import gamepad
+        if not gamepad.READY:
+            raise ImportError("no game controllers")
+        lines.append("ok game controllers")
         import accessible_output2
         accessible_output2.load_library("nvdaControllerClient64.dll")
         from accessible_output2.outputs.auto import Auto

@@ -32,9 +32,22 @@ def leave_with_escape(pygame) -> None:
     pygame.event.get = get_events
 
 
+def use_controllers(folder: str = "", vibration=None) -> None:
+    """Let game controllers play. Without gamepad.py, as in the Android app,
+    everything else works as before."""
+    try:
+        import gamepad
+    except ImportError:
+        return
+    gamepad.install(folder, vibration)
+
+
 def run_game(folder: str, arguments: list[str]) -> None:
     """Become a game: run its main.py as if it had been started itself."""
     import pygame
+    # Card Table runs its games like this: --game led-card-table --card GAME
+    inside = arguments[1] if arguments[:1] == ["--card"] else folder
+    use_controllers(inside)
     if folder not in KEEP_ESCAPE:
         leave_with_escape(pygame)
     script = GAMES / folder / "main.py"
@@ -65,8 +78,11 @@ def main() -> None:
     import menu
     if len(sys.argv) == 3 and sys.argv[1] == "--self-test":
         sys.exit(menu.self_test(HERE, sys.argv[2]))
+    from gamepad import Vibration
+    vibration = Vibration()
+    use_controllers(vibration=vibration)
     menu.Menu(menu.installed_games(HERE), start_game,
-              *menu.make_speaker()).run()
+              *menu.make_speaker(), vibration=vibration).run()
 
 
 if __name__ == "__main__":

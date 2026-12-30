@@ -25,7 +25,7 @@ def files() -> list[tuple[str, Path]]:
              ("main.py", "menu.py", "games.json", "assets/icon.png")]
     found.append(("GESTURES.md", HERE / "GESTURES.md"))
     for game in games:
-        if game.get("beta"):
+        if not game.get("android", True):
             continue
         folder = REPO / "games" / game["folder"]
         if not (folder / "main.py").is_file():

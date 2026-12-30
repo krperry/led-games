@@ -20,7 +20,7 @@ from ledphone import phone  # noqa: E402
 
 FOLDERS = [game["folder"] for game in json.loads(
     (REPO / "games.json").read_text(encoding="utf-8"))
-    if not game.get("beta")]             # stage_android.py leaves them out
+    if game.get("android", True)]             # stage_android.py leaves them out
 
 
 class FakeHost:

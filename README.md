@@ -49,6 +49,30 @@ alone: it goes back one step at a time, and closes the table at the end.
 High scores and settings are the same ones that a game uses when it is
 installed by itself, so nothing is lost by changing to LED Games.
 
+## Game controllers
+
+A controller works in the menu and in every game as soon as you connect it.
+These are the same everywhere, with the names of an Xbox controller:
+
+- Directional pad or left stick: the arrow keys
+- A: choose, and the main action of a game
+- B in a menu: go back
+- Start: the game menu, or pause in Football
+- Back: what to do now
+- Right stick up and down: go through everything else that a game can do or
+  tell. Press the stick to do it.
+- Press the left stick: the last message again
+
+The other buttons differ. Each game tells its own in its Help menu, under
+Controller buttons, and in the part Game controller of its full help page.
+Controller vibration, at the end of the menu and in the settings of each game,
+turns the vibration on or off for all of them.
+
+Each game has this by itself too, without this menu. `gamepad.py` and
+`gamepad_keys.py` are kept here. After a change in them, `uv run
+share_gamepad.py` copies them to the games beside this file. The Android app
+has no controllers.
+
 ## Build the Windows installer
 
     pwsh -File build.ps1
@@ -100,7 +124,8 @@ it, and its repository. Then build. `update.ps1` lists any `led-*` repository
 of krperry that is not in the menu yet.
 
 A new game can be tried in a beta first: give it `"beta": true`. Only betas
-include it. Remove that when the game is ready for everyone.
+include it. Remove that when the game is ready for everyone. `"android": false`
+keeps a game out of the Android app, until it has a layout there.
 
 A game needs `main.py`, `pyproject.toml` and an `assets` folder, and must
 accept `--self-test FILE`, like the others. If it uses a library that no other
@@ -129,6 +154,10 @@ changes to a game that is already released on another branch.
 - `main.py`: starts the menu, or a game when given `--game FOLDER`
 - `menu.py`: the menu's window, keys and speech
 - `update.ps1`: gets the latest games
+- `gamepad.py`: reads the controllers, and presses the keys of the games
+- `gamepad_keys.py`: which button is which key in each game, and the help
+- `gamepad_help.py`: puts that help into the help page of a staged game
+- `share_gamepad.py`: gives the games those files, and the words about them
 - `stage.py`: gets the games ready to be packed
 - `build.ps1` and `installer.iss`: make the program and its installer
 - `make_icon.py`: makes the icon
