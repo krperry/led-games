@@ -3,6 +3,27 @@
 The version is in `menu.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.2.0, 30 December 2026
+
+This has the same games and the same program as 1.2.0-beta.3.
+
+- There are now forty-eight games. New since 1.1.0 are Backgammon, Basketball
+  Advanced, Blackjack, Brick Bounce, Bridge, Card Table, Checkers, Chess,
+  Crazy Eights, Cribbage, Darts, Football Advanced, Gin Rummy, Go Fish,
+  Hearts, Lantern, Maze, Memory Match, Merlin, Peg Jump, Pinball, Poker,
+  Reversi, Soccer Advanced, Solitaire, Spades, Tennis and War.
+- Every game can be played with a game controller, and so can the menus. The
+  directional pad works like the one of the handhelds. The keyboard works as
+  before.
+- The help of each game tells what each button and stick does. In the Help
+  menu of a game, choose Controller buttons.
+- The controller vibrates with hits, goals, tackles and more. Controller
+  vibration turns that off.
+- Settings in every game has a new line, Game sounds. The opening
+  announcement, the sounds for blind players and the game sounds can each be
+  on or off.
+- The opening announcements fit everybody. They no longer talk about listening.
+
 ## 1.2.0-beta.3, 30 December 2026
 
 - Every game can be played with a game controller. It works as soon as you

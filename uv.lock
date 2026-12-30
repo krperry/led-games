@@ -63,7 +63,7 @@ wheels = [
 
 [[package]]
 name = "led-games"
-version = "1.2.0b3"
+version = "1.2.0"
 source = { virtual = "." }
 dependencies = [
     { name = "accessible-output2" },

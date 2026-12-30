@@ -6,7 +6,7 @@ from typing import Any, Callable
 
 import pygame
 
-VERSION = "1.2.0-beta.3"          # keep the same as pyproject.toml
+VERSION = "1.2.0"                 # keep the same as pyproject.toml
 NAME = "LED Games Beta" if "-" in VERSION else "LED Games"
 WIDTH, HEIGHT = 1200, 900
 BLACK, WHITE, YELLOW = (10, 9, 12), (244, 244, 240), (255, 214, 64)

@@ -18,8 +18,7 @@ games too. Card Table, Crazy Eights, Fencing, Hearts, Karate, Lantern,
 Solitaire, Spades, Street Fighting, War and Wrestling are new games in the
 same style.
 
-The twenty-seven games that came after Lantern are only in the betas so far,
-and not yet in the Android app.
+The twenty-seven games that came after Lantern are not yet in the Android app.
 
 ## Download
 
