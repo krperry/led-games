@@ -77,12 +77,21 @@ class Phone:
 
 
 def main() -> None:
+    phone = Phone()
+    try:
+        play(phone)
+    finally:                             # also after a failure
+        phone.log.kill()
+
+
+def play(phone: Phone) -> None:
     folder = Path(sys.argv[1])
     first = int(sys.argv[2]) if len(sys.argv) > 2 else 0
     last = int(sys.argv[3]) if len(sys.argv) > 3 else len(GAMES)
-    phone = Phone()
     shell(f"am force-stop {APP}; am start -n {APP}/.MenuActivity")
+    # With TalkBack on, it is ready a little later. adb touches still work.
     phone.wait("Auto Race")
+    time.sleep(2)                        # until it listens to touches
     for _ in range(first):
         phone.flick(0.4, 0.6, "right")
     for game in GAMES[first:last]:
@@ -100,21 +109,22 @@ def main() -> None:
         phone.flick(0.2, 0.6, "right")
         phone.picture(folder / f"{game['folder']}-1.png")
         phone.flick(0.5, 0.03, "down")
-        phone.wait(f"Gestures for {title}")
+        # At the Card Table its first game has started by now.
+        phone.wait("Gestures for Blackjack" if title == "Card Table"
+                   else f"Gestures for {title}")
         phone.picture(folder / f"{game['folder']}-2.png")
         shell("input keyevent 4")        # closes the list
         phone.wait("Back in the game|Game menu|paused|say:")
-        for _ in range(4):               # out of the game, from any page
+        for _ in range(6):               # out of the game, from any page
             shell("input keyevent 4")
             time.sleep(0.5)
-            if "GameActivity" not in shell(
+            if "MenuActivity" in shell(
                     "dumpsys activity activities | grep topResumed"):
                 break
         phone.wait(rf"LED Games.*{title}")
         print(f"  {time.monotonic() - start:.0f} seconds")
         phone.flick(0.4, 0.6, "right")
     print("All of them work.")
-    phone.log.kill()
 
 
 if __name__ == "__main__":

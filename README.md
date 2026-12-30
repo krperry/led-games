@@ -18,7 +18,7 @@ games too. Card Table, Crazy Eights, Fencing, Hearts, Karate, Lantern,
 Solitaire, Spades, Street Fighting, War and Wrestling are new games in the
 same style.
 
-The twenty-seven games that came after Lantern are not yet in the Android app.
+The Android app has all forty-eight games too.
 
 ## Download
 
@@ -123,8 +123,9 @@ it, and its repository. Then build. `update.ps1` lists any `led-*` repository
 of krperry that is not in the menu yet.
 
 A new game can be tried in a beta first: give it `"beta": true`. Only betas
-include it. Remove that when the game is ready for everyone. `"android": false`
-keeps a game out of the Android app, until it has a layout there.
+include it. Remove that when the game is ready for everyone. `NOT_YET` in
+`android/stage_android.py` keeps a game out of the Android app, until it has a
+layout there.
 
 A game needs `main.py`, `pyproject.toml` and an `assets` folder, and must
 accept `--self-test FILE`, like the others. If it uses a library that no other

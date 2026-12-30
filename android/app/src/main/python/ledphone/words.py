@@ -43,7 +43,9 @@ MENU_WORDS = (
     ("Escape closes the game.", "A two-finger flick left closes the game."),
     ("Escape goes on with the game.",
      "A two-finger flick left goes on with the game."))
-AGAIN = (("Press F1 again for the full help.",
+AGAIN = (("1 is man to man, 2 zone, 3 press.",
+          "Flick left for man to man, up for zone, or right for press."),
+         ("Press F1 again for the full help.",
           "Flick up on the top strip again for the full help."),
          ("Press Left, Down or Right Arrow to start.",
           "Press any of the three columns to start."),
@@ -180,10 +182,10 @@ def for_touch(text: str, layout: Layout) -> str:
         words = (order("press", found, layout) if match[1] == "or "
                  else thing(found, layout))
         return match[1] + (words if match[1].strip(" .") else
-                           like("A", words))
+                           like("A" * (match[1][:1] in ("", "?", ".")), words))
 
     text = re.sub(r"\b([Ll]et go) of (?:the )?Space(?: bar)?", r"\1", text)
-    text = re.sub(r"\b([Pp]ress) an arrow\b", lambda m: like(
+    text = re.sub(r"\b([Pp]ress) an arrow(?: key)?\b", lambda m: like(
         m[1], f"flick any way{side}".replace(" of ", " with ")), text)
     text = re.sub(
         r"\b([Pp]ress) (Up|Left) or (Down|Right) Arrow", lambda m: like(
@@ -200,6 +202,9 @@ def for_touch(text: str, layout: Layout) -> str:
         "then " + order("press", find(layout, key_named(m[2])), layout)
         if find(layout, key_named(m[2])) else m[0]), text)
     text = re.sub(r"(\b(?:or|and|with|Then) )" + KEY, naming, text)
+    # A key at the end of a line: "Bid the 7? Enter"
+    text = re.sub(r"((?:^|[?.,:;] ))(?:the )?(Space bar|Enter|Delete|(?:Up|"
+                  r"Down|Left|Right) Arrow)\b(?=[.,]?$| [a-z])", naming, text)
     # A key that does something: "X changes your aim."
     text = re.sub(r"((?:^|(?<=[.!?] )|(?<=[.!?])))" + KEY
                   + r"(?= (?:[a-z]+s\b|is\b))", naming, text)
@@ -234,6 +239,85 @@ def short_prompt(text: str, layout: Layout) -> str:
     return "   ".join(map(change, re.split(r"\s{3,}", text)))
 
 
+# ---- with a game controller ----------------------------------------------
+PAD_MENU = {"enter": "A", "space": "A", "escape": "B", "backspace": "X",
+            "f1": "Back", "home": "the left bumper",
+            "end": "the right bumper"}
+PAD_HINT = "Start: menu   Back: help   Press left stick: say again"
+PAD_MENU_HINT = "Directional pad: move   A: choose   B: back"
+CROSS = "the directional pad"
+
+
+def pad_names(mode) -> dict[str, str]:
+    """The button for each key in this kind of game, as a help page has it."""
+    import gamepad_keys
+    names: dict[str, str] = {}
+    for button, (key, _) in mode.binds.items():
+        if isinstance(key, str) and button in gamepad_keys.NAMES:
+            name = gamepad_keys.NAMES[button]
+            names.setdefault(key, name if len(name) == 1
+                             else f"the {name.lower()}")
+    for one, other in (("enter", "space"), ("space", "enter")):
+        if one in names:
+            names.setdefault(other, names[one])
+    names.update({"f1": "Back", "escape": "Start",
+                  mode.repeat: "the left stick"})
+    for key, words in mode.more:
+        names.setdefault(key, f"the right stick for: {words}")
+    return names
+
+
+def for_pad(text: str, names: dict[str, str]) -> str:
+    """A sentence for a player with a game controller."""
+    def ways(match) -> str:
+        return f"{match[1]} {match[2]} {match[3]} on {CROSS}".lower()
+
+    def naming(match) -> str:
+        key = match[2].lower().replace(" bar", "")
+        if key.endswith(" arrow"):
+            name = f"{key.split()[0]} on {CROSS}"
+        else:
+            name = names.get(key, "")
+        if not name or match[2] in "AI" and not match[1].strip():
+            return match[0]
+        return match[1] + (name if match[1].strip(" .") else like("A", name))
+    # All at once, so that no button is taken for a key afterward.
+    text = re.sub(r"\b(Up|Left) (and|or) (Down|Right) Arrow\b", ways, text)
+    text = re.sub(r"\b([Tt])he arrow keys|\ban arrow(?: key)?\b", lambda m:
+                  like(m[1] or "a", CROSS), text)
+    text = re.sub(
+        r"(\b(?:[Pp]ress|[Hh]old|[Tt]ap|[Tt]hen|or|and|with|let go of) "
+        r"|(?:^|(?<=[.!?] ))(?=\S+(?: bar| Arrow)? [a-z]+s\b))" + KEY,
+        naming, text)
+    return re.sub(r"\b(?:press )?(\w+)(?: or|, or| or press) \1\b", lambda m:
+                  m[0][:m[0].index(m[1]) + len(m[1])], text)
+
+
+def short_for_pad(text: str, names: dict[str, str]) -> str:
+    """The line on the screen, for a controller."""
+    def change(part: str) -> str:
+        keys, colon, meaning = part.partition(": ")
+        hold = "Hold " * keys.startswith("Hold ")
+        key = keys.removeprefix("Hold ").lower().replace(" bar", "")
+        if not colon:
+            return for_pad(part, names)
+        if key in names:
+            return f"{like('A', hold + names[key])}: {meaning}"
+        if re.fullmatch(r"arrows?|(up|left)(,| and) (down|right)", key):
+            return f"Directional pad: {meaning}"
+        return for_pad(part, names)
+    return "   ".join(map(change, re.split(r"\s{3,}", text)))
+
+
+def with_pad(app, text: str, short: bool = False) -> str:
+    from ledphone import pads
+    hands = pads.controllers()
+    mode = hands.mode() if hands and hands.app is app and hands.in_game \
+        else None
+    names = pad_names(mode) if mode else PAD_MENU
+    return (short_for_pad if short else for_pad)(text, names)
+
+
 # ---- into a game ---------------------------------------------------------
 def follow(app, engine) -> None:
     """Change the words of a game or menu from now on."""
@@ -248,8 +332,11 @@ def follow(app, engine) -> None:
 
         def changed(*details, **more):
             answer = first(*details, **more)
-            return (answer if engine.keyboard or not isinstance(answer, str)
-                    else change(answer, engine.layout()))
+            if engine.keyboard or not isinstance(answer, str):
+                return answer
+            if engine.pad:
+                return with_pad(app, answer, change is short_prompt)
+            return change(answer, engine.layout())
         setattr(app, name, changed)
 
     def wrap_speech(name: str) -> None:
@@ -257,7 +344,8 @@ def follow(app, engine) -> None:
 
         def changed(text, *details, **more):
             if not engine.keyboard and not reading(app, text):
-                text = for_touch(text, engine.layout())
+                text = with_pad(app, text) if engine.pad else for_touch(
+                    text, engine.layout())
             return first(text, *details, **more)
         setattr(app, name, changed)
 
@@ -273,6 +361,8 @@ def follow(app, engine) -> None:
         if "   " in text and ": " in text and ("F1" in text or
                                                text == getattr(app, "HINT",
                                                                None)):
+            if engine.pad:
+                return PAD_MENU_HINT if app.page != "game" else PAD_HINT
             return MENU_HINT if app.page != "game" else GAME_HINT
         return text
     pg.font.Font.on_screen = staticmethod(on_screen)

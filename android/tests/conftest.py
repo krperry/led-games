@@ -3,9 +3,13 @@
 Run from the main folder: uv run pytest android/tests
 """
 import array
+import atexit
 import importlib.util
 import json
+import os
+import shutil
 import sys
+import tempfile
 import types
 from pathlib import Path
 
@@ -16,18 +20,35 @@ REPO = ANDROID.parent
 PYTHON = ANDROID / "app" / "src" / "main" / "python"
 sys.path.insert(0, str(PYTHON))          # our pygame before the real one
 
-from ledphone import phone  # noqa: E402
+sys.path.insert(0, str(ANDROID))
+sys.path.append(str(REPO))               # gamepad.py, as on the phone
 
-FOLDERS = [game["folder"] for game in json.loads(
-    (REPO / "games.json").read_text(encoding="utf-8"))
-    if game.get("android", True)]             # stage_android.py leaves them out
+# gamepad.py looks for its settings as soon as it is loaded. The tests must
+# never write into those of the person at this computer.
+os.environ["APPDATA"] = tempfile.mkdtemp(prefix="led-games-tests-")
+atexit.register(shutil.rmtree, os.environ["APPDATA"], ignore_errors=True)
+
+from ledphone import runner  # noqa: E402
+
+runner.read_hints_late()                 # as on the phone
+
+import gamepad  # noqa: E402
+import stage_android  # noqa: E402
+from ledphone import phone  # noqa: E402
+from ledphone import plays  # noqa: E402
+
+FOLDERS = stage_android.folders()
+TABLE = "led-card-table"
+NEW = [*plays.SPECS]                     # these have a table in plays.py
+OLD = [folder for folder in FOLDERS if folder not in [*NEW, TABLE]]
 
 
 class FakeHost:
     """Writes down what the app does, and checks the drawing commands."""
     # How many numbers follow each command. A polygon has its own count.
     SIZES = {1: 4, 2: 1, 3: 9, 4: 14, 5: 9, 6: 10, 8: 10, 9: 12, 10: 10,
-             11: 6, 12: 8, 13: 5, 14: 0}
+             11: 6, 12: 8, 13: 5, 14: 0,
+             15: 4}
 
     def __init__(self):
         self.lines, self.said, self.boxes = [], [], []
@@ -35,6 +56,7 @@ class FakeHost:
         self.talkback = self.reader = self.talking = False
         self.up, self.mail, self.has_mail = "up", "", True
         self.started, self.result, self.sounds = [], -1, 0
+        self.shakes, self.cards = [], []
         self.buzzes, self.helper, self.voice = 0, False, None
 
     def send(self, line): self.lines.append(line)
@@ -65,7 +87,7 @@ class FakeHost:
                 self.sheets.discard(int(more[0]))
             else:
                 assert int(more[0]) in self.sheets, command
-            if command in (10, 11):
+            if command in (10, 11, 15):
                 assert int(more[1]) in self.sheets
             elif command == 12:
                 assert int(more[1]) < len(texts)
@@ -102,8 +124,13 @@ class FakeHost:
     def usualSpeed(self): return 1.0
     def vibrate(self): self.buzzes += 1
 
-    def startGame(self, folder):
+    def rumble(self, *how):
+        self.shakes.append(how)
+        return True
+
+    def startGame(self, folder, card):
         self.started.append(folder)
+        self.cards.append(card)
         self.result = -1
 
     def gameResult(self): return self.result
@@ -170,7 +197,9 @@ class Player:
         self.down(x, y, finger)
         self.up(x, y, finger)
 
-    WAYS = {"left": (-1, 0), "right": (1, 0), "up": (0, -1), "down": (0, 1)}
+    WAYS = {"left": (-1, 0), "right": (1, 0), "up": (0, -1), "down": (0, 1),
+            "upleft": (-0.7, -0.7), "upright": (0.7, -0.7),
+            "downleft": (-0.7, 0.7), "downright": (0.7, 0.7)}
 
     def end(self, x, y, way, mm=10):
         dx, dy = self.WAYS[way]
@@ -233,6 +262,23 @@ def host(monkeypatch, tmp_path):
     yield fake
 
 
+@pytest.fixture(autouse=True)
+def no_controllers(monkeypatch, tmp_path):
+    """Every test starts without one, and changes pygame only for itself."""
+    import pygame
+    from ledphone import pads
+    for place, name in ((pygame.event, "get"), (pygame.key, "get_mods")):
+        monkeypatch.setattr(place, name, getattr(place, name))
+    monkeypatch.setattr(gamepad, "SETTINGS", tmp_path / "controller.json")
+    pads.found.clear()
+    gamepad.install.done = False
+    gamepad.install.controllers = None
+    yield
+    pads.found.clear()
+    gamepad.install.done = True
+    gamepad.install.controllers = None
+
+
 def forget_game(folder):
     """Every game has a main.py, a game.py and so on: unload them."""
     for name, module in list(sys.modules.items()):
@@ -266,7 +312,7 @@ def play(host, monkeypatch):
         kinds = [value for value in vars(module).values()
                  if isinstance(value, type) and hasattr(value, "game_key")
                  and value.__module__ == "game_main"]
-        app = kinds[-1]()
+        app = (kinds or [module.App])[-1]()
         assert shell is None or isinstance(app, shell.Shell)
         assert pygame.display.get_surface() is not None
         gestures.engine.__init__(name)

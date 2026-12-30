@@ -8,12 +8,12 @@ import pytest
 from ledphone import guide
 from ledphone import layouts
 from ledphone import reader
-from conftest import FOLDERS
+from conftest import FOLDERS, NEW, OLD
 
 ONLY_NEW = {"led-fencing", "led-karate", "led-lantern",
             "led-street-fighting", "led-wrestling"}
 NO_TYPES = {"led-football", "led-baseball"}
-KINDS = [(folder, kind) for folder in FOLDERS
+KINDS = [(folder, kind) for folder in OLD
          for kind in ([True, False] if folder not in ONLY_NEW | NO_TYPES
                       else [None])]
 IDS = [f"{folder[4:]}-{ {True: 'original', False: 'extended'}.get(kind, '')}"
@@ -625,6 +625,7 @@ def test_swapped_thumbs(play, monkeypatch):
 
 
 def test_every_game_has_a_layout_and_a_part_of_the_page(host):
-    assert set(layouts.GAMES) == set(FOLDERS)
+    assert set(layouts.GAMES) == set(OLD)
+    assert set(FOLDERS) == {*OLD, *NEW, "led-card-table"}
     for folder in FOLDERS:
         assert guide.TITLES[folder] in guide.sections()

@@ -12,6 +12,7 @@ from urllib.request import url2pathname
 import pygame as pg
 
 from ledphone import guide
+from ledphone import pads
 from ledphone import phone
 
 BLACK, WHITE, YELLOW = (10, 9, 12), (244, 244, 240), (255, 214, 64)
@@ -67,7 +68,8 @@ class ListPage:
         clock = pg.time.Clock()
         while self.running:
             clock.tick(30)
-            for event in gestures.next_events(self)[0]:
+            for event in pads.events_for(self, gestures.next_events(
+                    self)[0]):
                 if event.type == pg.QUIT:
                     self.running, self.quit = False, True
                 elif event.type == pg.KEYDOWN:
@@ -191,6 +193,23 @@ def show_gestures(app, engine) -> None:
     lines = guide.lines(engine.folder, app, swapped)
     name = guide.TITLES.get(engine.folder, "the menus")
     open_over(app, ListPage(f"Gestures for {name}", lambda: lines))
+
+
+def show_more(app, engine) -> None:
+    """What the game can do that has no gesture of its own."""
+    from ledphone import plays
+    items = plays.more(app, engine.folder)
+    chosen = []
+
+    def choose(choice: int) -> None:
+        chosen.append(items[choice][0])
+        page.running = False
+    page = ListPage("More actions", lambda: [words for _, words in items],
+                    choose)
+    open_over(app, page)             # nothing moves while it is open
+    if chosen and getattr(app, "page", "") == "game" and page.quit is False:
+        engine.down(chosen[0])
+        engine.up(chosen[0])
 
 
 class Paragraphs(HTMLParser):

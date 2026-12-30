@@ -28,8 +28,8 @@ android {
         applicationId = "com.blinksoft.ledgames"
         minSdk = 26
         targetSdk = 36
-        versionCode = 12
-        versionName = "1.1.0-android.12"
+        versionCode = 13
+        versionName = "1.2.0-android.13"
         testInstrumentationRunner = "com.blinksoft.ledgames.TwoFingers"
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
     }
@@ -89,9 +89,11 @@ val stageGames = tasks.register<StageGames>("stageGames") {
     sources.from(rootProject.file("stage_android.py"),
         rootProject.file("GESTURES.md"),
         repo.resolve("main.py"), repo.resolve("menu.py"),
+        repo.resolve("gamepad.py"), repo.resolve("gamepad_keys.py"),
         repo.resolve("games.json"), repo.resolve("assets/icon.png"),
         fileTree(repo.resolve("games")) {
-            include("*/*.py", "*/assets/**")
+            include("*/*.py", "*/assets/**", "*/games/*/*.py",
+                "*/games/*/table.json", "*/games/*/assets/**")
         })
 }
 androidComponents {

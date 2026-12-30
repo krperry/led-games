@@ -8,21 +8,33 @@ import time as _time
 from types import SimpleNamespace
 
 from ledphone import phone
-from . import mixer
+from ledphone.pads import BUTTONS as _BUTTONS
+from . import joystick, mixer
 from .keys import *  # noqa: F401,F403
 from .keys import NAMES
 from .mixer import Sound, error
 from .rect import Rect
 from .surface import (BLEND_ADD, BLEND_RGB_ADD, DISPLAY, SRCALPHA, Font,
-                      Surface, draw, smoothscale)
+                      Surface, draw, rotozoom, smoothscale)
 
 QUIT, KEYDOWN, KEYUP = 256, 768, 769
 MOUSEBUTTONDOWN, MOUSEBUTTONUP = 1025, 1026
 WINDOWFOCUSLOST = 32786
+JOYDEVICEADDED, JOYDEVICEREMOVED = 1541, 1542
+(CONTROLLER_AXIS_LEFTX, CONTROLLER_AXIS_LEFTY, CONTROLLER_AXIS_RIGHTX,
+ CONTROLLER_AXIS_RIGHTY, CONTROLLER_AXIS_TRIGGERLEFT,
+ CONTROLLER_AXIS_TRIGGERRIGHT) = range(6)
+for _name, _long in {
+        "a": "A", "b": "B", "x": "X", "y": "Y", "back": "BACK",
+        "guide": "GUIDE", "start": "START", "ls": "LEFTSTICK",
+        "rs": "RIGHTSTICK", "lb": "LEFTSHOULDER", "rb": "RIGHTSHOULDER",
+        "up": "DPAD_UP", "down": "DPAD_DOWN", "left": "DPAD_LEFT",
+        "right": "DPAD_RIGHT"}.items():
+    globals()[f"CONTROLLER_BUTTON_{_long}"] = _BUTTONS[_name]
 RESIZABLE, FULLSCREEN = 16, 0x80000000
 
 __all__ = ["BLEND_ADD", "BLEND_RGB_ADD", "Rect", "SRCALPHA", "Surface",
-           "draw", "error", "mixer"]
+           "draw", "error", "joystick", "mixer"]
 
 
 class _Event:
@@ -59,7 +71,9 @@ display = SimpleNamespace(
     set_icon=lambda *_: None, get_surface=lambda: _window,
     # High enough that every game chooses the full size of its picture.
     get_desktop_sizes=lambda: [(4000, 2000)])
-transform = SimpleNamespace(smoothscale=smoothscale, scale=smoothscale)
+transform = SimpleNamespace(
+    smoothscale=smoothscale, scale=smoothscale, rotozoom=rotozoom,
+    rotate=lambda surface, angle: rotozoom(surface, angle, 1))
 image = SimpleNamespace(load=lambda _: Surface((1, 1)))
 font = SimpleNamespace(
     init=lambda: None, quit=lambda: None, Font=Font,
@@ -82,6 +96,8 @@ def _get(*_, **__) -> list[_Event]:
 event = SimpleNamespace(Event=_Event, get=_get)
 key = SimpleNamespace(
     set_repeat=lambda *_: None, get_mods=lambda: _mods,
+    # Without the focus no button comes here, and pads.py has let go of all.
+    get_focused=lambda: True,
     name=lambda number: NAMES.get(number, ""),
     key_code=lambda name: {word: number for number, word
                            in NAMES.items()}[name.lower()])

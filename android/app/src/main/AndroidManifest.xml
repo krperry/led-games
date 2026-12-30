@@ -10,6 +10,8 @@
 
     <uses-feature android:name="android.hardware.touchscreen"
         android:required="false" />
+    <uses-feature android:name="android.hardware.gamepad"
+        android:required="false" />
 
     <!-- Needed to find the voices of the phone. -->
     <queries>
@@ -45,6 +47,14 @@
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|touchscreen|layoutDirection|locale"
             android:exported="false"
             android:process=":game"
+            android:screenOrientation="sensorLandscape" />
+
+        <!-- A game of the Card Table, while the table waits behind it. -->
+        <activity
+            android:name=".CardActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|touchscreen|layoutDirection|locale"
+            android:exported="false"
+            android:process=":card"
             android:screenOrientation="sensorLandscape" />
 
         <!-- Passes touches to the games while TalkBack is on. It has its own

@@ -1,11 +1,13 @@
 package com.blinksoft.ledgames
 
 import android.app.Activity
+import android.content.Intent
 import android.media.AudioManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Process
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
 import android.view.WindowInsets
 import android.view.WindowInsetsController
@@ -31,7 +33,23 @@ abstract class GameScreen : Activity() {
     /** After play() has ended. */
     abstract fun ended(result: Int)
 
-    open fun startGame(folder: String) {}
+    /** Where the games that this screen starts are played. */
+    protected open val stage: Class<out GameScreen>? = null
+
+    fun startGame(folder: String, card: String) {
+        gameOpen = true
+        @Suppress("DEPRECATION")
+        startActivityForResult(Intent(this, stage!!)
+            .putExtra("folder", folder).putExtra("card", card), 1)
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(request: Int, result: Int, data: Intent?) {
+        // Anything else means that the game broke off.
+        gameOpen = false
+        host.result = if (result == RESULT_OK) 0 else 1
+        host.send("N")                   // wakes up the menu
+    }
 
     override fun onCreate(saved: Bundle?) {
         super.onCreate(saved)
@@ -121,7 +139,10 @@ abstract class GameScreen : Activity() {
     override fun onWindowFocusChanged(focus: Boolean) {
         super.onWindowFocusChanged(focus)
         TouchHelper.tell(this, name, focus)
-        if (focus) fillScreen() else host.send("F")
+        if (focus) fillScreen() else {
+            host.pads.forget()
+            host.send("F")
+        }
     }
 
     override fun onStart() {
@@ -149,7 +170,11 @@ abstract class GameScreen : Activity() {
 
     // ---- keys ------------------------------------------------------------
     override fun dispatchKeyEvent(event: KeyEvent): Boolean =
-        host.view.key(event) || super.dispatchKeyEvent(event)
+        host.pads.key(event) || host.view.key(event)
+            || super.dispatchKeyEvent(event)
+
+    override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean =
+        host.pads.motion(event) || super.dispatchGenericMotionEvent(event)
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() = host.send("B")

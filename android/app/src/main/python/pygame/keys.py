@@ -23,6 +23,7 @@ for _c in "abcdefghijklmnopqrstuvwxyz0123456789":
     globals()[f"K_{_c}"] = ord(_c)
 
 KMOD_NONE, KMOD_SHIFT, KMOD_CTRL, KMOD_ALT = 0, 3, 0xC0, 0x300
+KMOD_LSHIFT, KMOD_RSHIFT = 1, 2
 
 NAMES = {K_RETURN: "return", K_ESCAPE: "escape", K_SPACE: "space",
          K_BACKSPACE: "backspace", K_TAB: "tab", K_DELETE: "delete",

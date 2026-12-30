@@ -63,6 +63,23 @@ def pick(blocks: list[str], kind: str) -> list[str]:
     return lines
 
 
+def pick_line(blocks: list[str], line: str) -> list[str]:
+    """For the newer games, whose headings name lines of the menu, as in
+    "In Light switch; Small light switch:". Without a line, all of it."""
+    groups: list[tuple[str, list[str]]] = [("", [])]
+    for block in blocks:
+        if block.startswith("In ") and block.endswith(":"):
+            groups.append((block, []))
+        groups[-1][1].append(tidy(block))
+    name = "the" + line[3:] if line.startswith("The ") else line
+    for heading, words in groups:
+        if name and name in heading[3:-1].split("; "):
+            return groups[0][1] + words[1:]
+    if name and groups[-1][0].startswith("In all the other games"):
+        return groups[0][1] + groups[-1][1][1:]
+    return [word for _, words in groups for word in words]
+
+
 def swap(text: str) -> str:
     return re.sub(
         r"\b(left|right)(?= (side|thumb)\b)",
@@ -78,7 +95,14 @@ def lines(folder: str, app=None, swapped: bool = False) -> list[str]:
         kind = getattr(app, "game_type", "original")
         if getattr(app, "page", "") == "game" and hasattr(app, "original"):
             kind = "original" if app.original else "extended"
-        found = pick(parts[TITLES[folder]], kind)
+        from ledphone import plays
+        if folder in plays.SPECS:
+            playing = getattr(app, "page", "") in ("game", "Game menu") \
+                and getattr(app, "game", None)
+            found = pick_line(parts[TITLES[folder]],
+                              app.line if playing else "")
+        else:
+            found = pick(parts[TITLES[folder]], kind)
         found += pick(parts[COMMON], "")
     found += ["In the menus:"] * bool(folder) + pick(parts[MENUS], "")
     return [swap(line) for line in found] if swapped else found

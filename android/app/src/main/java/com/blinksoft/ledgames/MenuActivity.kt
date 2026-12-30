@@ -1,6 +1,5 @@
 package com.blinksoft.ledgames
 
-import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.os.SystemClock
@@ -10,6 +9,7 @@ import com.chaquo.python.PyObject
 
 /** The menu of all games. */
 class MenuActivity : GameScreen() {
+    override val stage = GameActivity::class.java
     private var before: Int? = null      // how the screen was locked
 
     override fun onCreate(saved: Bundle?) {
@@ -49,20 +49,5 @@ class MenuActivity : GameScreen() {
         if (turned() || SystemClock.uptimeMillis() > latest)
             host.view.postDelayed({ finishAndRemoveTask() }, 300)
         else host.view.postDelayed({ closeWhenTurned(latest) }, 50)
-    }
-
-    override fun startGame(folder: String) {
-        gameOpen = true
-        @Suppress("DEPRECATION")
-        startActivityForResult(Intent(this, GameActivity::class.java)
-            .putExtra("folder", folder), 1)
-    }
-
-    @Deprecated("Deprecated in Java")
-    override fun onActivityResult(request: Int, result: Int, data: Intent?) {
-        // Anything else means that the game broke off.
-        gameOpen = false
-        host.result = if (result == RESULT_OK) 0 else 1
-        host.send("N")                   // wakes up the menu
     }
 }

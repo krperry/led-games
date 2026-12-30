@@ -1,11 +1,11 @@
 # LED Games for Android
 
-All twenty-one LED Games on an Android phone or tablet, played with gestures.
-The games speak by themselves. A keyboard works too, with the same keys as on
-Windows.
+All forty-eight LED Games on an Android phone or tablet, played with gestures.
+The games speak by themselves. A game controller or a keyboard works too, with
+the same buttons and keys as on Windows.
 
-This is a test version, `1.1.0-android.12`. It runs on a Pixel 8 Pro, but
-not every game has been played on it yet.
+This is a test version, `1.2.0-android.13`. The twenty-seven newest games
+and the controllers have not been played on a phone by a person yet.
 
 ## Play
 
@@ -29,6 +29,22 @@ The menu of all games has four lines that Windows does not have:
 - **Phone settings:** voice, speech speed, flick length, swapped thumbs,
   vibration
 - **Support:** write an email to kperry@blinksoft.com
+
+### Game controllers
+
+Connect a controller by Bluetooth or USB, before the app starts or at any
+time. The buttons are those of the Windows version. In a game, press Back for
+what to do now, and again for the full help page, where Game controller lists
+all the buttons. The controller vibrates if it and the phone can do that.
+Controller vibration, in the menu, turns that off for all the games.
+
+The app names buttons after you press one, gestures after you touch the
+screen, and keys after you use a keyboard.
+
+### Card Table
+
+It works as on Windows, with one difference: a game cannot be put aside on the
+phone. Close it to go back to the table.
 
 ### Speech
 
@@ -74,10 +90,12 @@ It needs Android 8 or newer, on a 64-bit phone.
 ## Test it
 
 - `uv run pytest android/tests`, from the main folder, plays the real games
-  with a pretend phone. It takes about 30 seconds.
+  with a pretend phone. It takes about a minute and a half.
+  The phone has Python 3.13, so run them with that too, in an environment
+  with pytest, pygame-ce and numpy.
 - `python tests/tour.py FOLDER` starts every game on a connected phone or
   emulator, makes some gestures, and saves pictures in FOLDER. It takes about
-  three minutes, and needs the debug version.
+  seven minutes, and needs the debug version.
 - `./gradlew installDebug installDebugAndroidTest`, then the command below,
   plays Auto Race with two fingers. The log shows what it does and hears.
 
@@ -101,7 +119,11 @@ pygame does not come ready for this, so a small package takes its place.
 - `app/src/main/python/pygame/`: the parts of pygame that the games use
 - `app/src/main/python/accessible_output2/`: speech, for the games
 - `app/src/main/python/ledphone/`: what is new for the phone
-  - `layouts.py`: which gesture presses which key, for each game
+  - `layouts.py`: which gesture presses which key, for the older games
+  - `plays.py`: the same for the newer games, as one table
+  - `pads.py`: game controllers. `Pads.kt` sends their buttons, and
+    `pygame/joystick.py` shows them to `gamepad.py`, which comes from the pack
+  - `table.py`: how Card Table starts its games and hears from them
   - `gestures.py`: tells the gestures apart
   - `words.py`: says "tap with the right thumb" where a game says "press
     Space". Once a key is pressed on a keyboard, the games name keys again.
@@ -115,9 +137,14 @@ pygame does not come ready for this, so a small package takes its place.
 
 ### Add a game
 
-Add its layout to `layouts.py` and its part to `GESTURES.md`. The tests stop
-if one of them is missing, or if the questions on the page are in another
-order than in the app.
+For a game with a table of keys in `players.py`, add its lines to `plays.py`,
+and run `python android/make_gestures.py` from the main folder. That writes
+its part of `GESTURES.md`. For any other game, add its layout to `layouts.py`
+and write its part of the page by hand.
+
+The tests stop if something is missing, if a key of the game cannot be
+reached, or if the page and the app do not agree. A game that is not ready for
+the phone goes into `NOT_YET` in `stage_android.py`.
 
 ## Make a release
 
@@ -137,7 +164,7 @@ repository: without it nobody can update the app. Put a file
 4. Publish it on GitHub as a pre-release, with a tag that starts with
    `android-v`. So the Windows release stays the latest:
 
-       gh release create android-v1.1.0-android.12 PATH_TO_APK --prerelease
+       gh release create android-v1.2.0-android.13 PATH_TO_APK --prerelease
 
 An app signed with the release key cannot replace one from `installDebug`, or
 the other way around. Uninstall the old one first.

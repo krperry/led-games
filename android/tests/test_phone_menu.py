@@ -1,4 +1,5 @@
 """The menu of all games on the phone, and the lists of this app."""
+import pygame as pg
 import pytest
 from conftest import FOLDERS, MM, REPO, H, Player, W
 
@@ -33,11 +34,11 @@ def go_to(player, title):
 
 def test_start_a_game_and_come_back(menu, host):
     app = menu.app
-    assert app.items[-1] == "Quit" and len(app.items) == 26
+    assert app.items[-1] == "Quit" and len(app.items) == len(FOLDERS) + 5
     menu.flick(0.5, 0.5, "right")
-    assert host.said[-1].startswith("Baseball")
+    assert host.said[-1].startswith("Backgammon")
     double_tap(menu)
-    assert host.started == ["led-baseball"]
+    assert host.started == ["led-backgammon"]
     app.update(0.1)
     menu.flick(0.5, 0.5, "right")        # nothing moves behind a game
     assert app.choice == 1
@@ -66,7 +67,7 @@ def test_slide_over_the_games(menu, host):
     menu.step(0.3)
     assert menu.app.choice == 2
     menu.move(0.5, (106 + 8 + 47 * 5.5) * 1.2 / H)
-    assert menu.app.choice == 5 and "Brain Baffler" in host.said[-1]
+    assert menu.app.choice == 5 and "Blackjack" in host.said[-1]
 
 
 def script(host, *steps):
@@ -227,3 +228,14 @@ def test_lines_are_short_enough_to_hear():
     for folder in FOLDERS:
         for line in guide.lines(folder):
             assert len(line) < 330, line
+
+
+def test_a_controller_in_the_menu(menu, host):
+    menu.engine.pad = True
+    menu.app.key(pg.K_F1)
+    assert "bumpers" in host.said[-1] and "Arrow" not in host.said[-1]
+    menu.app.voice("Controller connected.")
+    assert host.said[-1] == "Controller connected."
+    menu.app.playing = object()          # the game says it already
+    menu.app.voice("Controller disconnected.")
+    assert host.said[-1] == "Controller connected."

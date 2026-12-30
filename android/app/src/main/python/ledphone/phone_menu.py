@@ -7,6 +7,7 @@ import pygame as pg
 
 from ledphone import gestures
 from ledphone import guide
+from ledphone import pads
 from ledphone import phone
 from ledphone.reader import ListPage, SpeechPage, open_over
 
@@ -30,10 +31,19 @@ KEYS = ("Flick right or down for the next line, and left or up for the line "
         "menu. Android's Back comes back here. Flick up or down with "
         "three fingers for faster or slower speech, and left or right for "
         "another voice. "
+        "A game controller works too, as soon as you connect it to the "
+        "phone. "
         "To hear all the gestures, choose Gestures, near the end of this "
         "list.")
 HINT = ("Flick: move   Double tap: play   "
         "Flick down at the top: gestures")
+PAD_KEYS = ("Up and down on the directional pad or the left stick choose a game. "
+            "The bumpers go to the first and the last line. A starts the game. "
+            "B leaves the app, after a second press. When you leave a game you "
+            "come back here. In a game, Back is help, and Start is the game's "
+            "menu. For all the buttons of a game, open Help in its menu, then "
+            "Controller buttons.")
+PAD_HINT = "Up and down: move   A: play   B: quit   Back: help"
 REMINDER = ("LED Games is closed. To turn TalkBack on again, hold both "
             "volume keys for three seconds.")
 
@@ -50,7 +60,7 @@ class Starting:
 
 
 def start(folder: str) -> Starting:
-    phone.host.startGame(folder)
+    phone.host.startGame(folder, "")
     return Starting()
 
 
@@ -59,8 +69,8 @@ class PhoneMenu(menu.Menu):
     practicing = False
     leaving = -9.0                       # when Back was made last
 
-    def __init__(self, games: list[dict]) -> None:
-        super().__init__(games + MORE, start, self.voice)
+    def __init__(self, games: list[dict], vibration=None) -> None:
+        super().__init__(games + MORE, start, self.voice, vibration)
         self.reader = phone.host.talkBackInTheWay()
         self.say_later(1.0, f"{menu.NAME}. " + (
             phone.TALKBACK if self.reader else
@@ -68,7 +78,7 @@ class PhoneMenu(menu.Menu):
 
     @staticmethod
     def voice(text: str, interrupt: bool = True) -> None:
-        phone.host.say(text.replace("Close it to use this menu.", ""), interrupt)
+        pads.say(text.replace("Close it to use this menu.", ""), interrupt)
 
     # ---- for gestures.py -------------------------------------------------
     def lines(self) -> list[str]:
@@ -100,7 +110,9 @@ class PhoneMenu(menu.Menu):
                 self.say("To close LED Games, go back once more.")
                 return
         if key == pg.K_F1 and not self.playing and self.deaf <= 0:
-            self.say(KEYS if not gestures.engine.keyboard else menu.KEYS)
+            engine = gestures.engine
+            self.say(PAD_KEYS if engine.pad else
+                     menu.KEYS if engine.keyboard else KEYS)
             return
         if key == pg.K_BACKSPACE:
             self.say(self.message)
@@ -219,7 +231,9 @@ class PhoneMenu(menu.Menu):
         return super().font(34 if size == 24 else size, bold)
 
     def center(self, text, y, size, *more) -> None:
-        if text == menu.HINT and not gestures.engine.keyboard:
+        if text == menu.HINT and gestures.engine.pad:
+            text, size = PAD_HINT, 26
+        elif text == menu.HINT and not gestures.engine.keyboard:
             text, size = HINT, 26
         super().center(text, y, size, *more)
 
@@ -231,7 +245,11 @@ class Kind:
 
 
 def run(here: Path) -> None:
-    app = PhoneMenu(menu.installed_games(here))
+    # As main.py does on a computer.
+    import gamepad
+    vibration = gamepad.Vibration()
+    gamepad.install("", vibration)
+    app = PhoneMenu(menu.installed_games(here), vibration)
     app.run()
     if phone.host.usesReader() and not phone.host.talkBackOn():
         phone.host.say(REMINDER, True)

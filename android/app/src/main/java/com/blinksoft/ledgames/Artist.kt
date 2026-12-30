@@ -213,6 +213,21 @@ class Artist(private val show: (Bitmap) -> Unit) {
                 canvas.save()
                 canvas.clipRect(box)
             }
+            TURNED -> {
+                val source = sheets.getValue(list.int()).bitmap
+                val angle = list.get()
+                val scale = list.get()
+                val x = sheet.bitmap.width / 2f
+                val y = sheet.bitmap.height / 2f
+                copy.alpha = 255
+                canvas.save()
+                canvas.translate(x, y)
+                canvas.rotate(-angle)
+                canvas.scale(scale, scale)
+                canvas.drawBitmap(source, -source.width / 2f,
+                    -source.height / 2f, copy)
+                canvas.restore()
+            }
             else -> error("unknown drawing command $command")
         }
     }
@@ -232,5 +247,6 @@ class Artist(private val show: (Bitmap) -> Unit) {
         const val TEXT = 12
         const val CLIP = 13
         const val SHOW = 14
+        const val TURNED = 15
     }
 }

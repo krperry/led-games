@@ -18,24 +18,43 @@ REPO = HERE.parent
 SKIP = (".ico",)
 
 
+# games.json says which games the first Android version had. Now it has all of
+# them. A game that must wait goes here, by its folder.
+NOT_YET: tuple[str, ...] = ()
+
+
+def folders() -> list[str]:
+    games = json.loads((REPO / "games.json").read_text(encoding="utf-8"))
+    return [game["folder"] for game in games
+            if game["folder"] not in NOT_YET]
+
+
+def parts(folder: Path) -> list[Path]:
+    """What a game needs, without its tests and tools."""
+    paths = [path for path in folder.glob("*.py")
+             if not path.name.startswith("make_")]
+    paths += [path for path in folder.glob("*.json")
+              if path.name == "table.json"]
+    paths += [path for path in (folder / "assets").rglob("*")
+              if path.is_file() and path.suffix not in SKIP]
+    return sorted(paths)
+
+
 def files() -> list[tuple[str, Path]]:
     """(name in the zip, file) of everything that is packed."""
-    games = json.loads((REPO / "games.json").read_text(encoding="utf-8"))
     found = [(name, REPO / name) for name in
-             ("main.py", "menu.py", "games.json", "assets/icon.png")]
+             ("main.py", "menu.py", "gamepad.py", "gamepad_keys.py",
+              "games.json", "assets/icon.png")]
     found.append(("GESTURES.md", HERE / "GESTURES.md"))
-    for game in games:
-        if not game.get("android", True):
-            continue
-        folder = REPO / "games" / game["folder"]
+    for name in folders():
+        folder = REPO / "games" / name
         if not (folder / "main.py").is_file():
             raise SystemExit(f"{folder} is missing. Run update.ps1 first.")
-        paths = [path for path in folder.glob("*.py")
-                 if not path.name.startswith("make_")]
-        paths += [path for path in (folder / "assets").rglob("*")
-                  if path.is_file() and path.suffix not in SKIP]
+        paths = parts(folder)
+        for inner in sorted((folder / "games").glob("*/")):   # Card Table
+            paths += parts(inner)
         found += [(path.relative_to(REPO).as_posix(), path)
-                  for path in sorted(paths)]
+                  for path in paths]
     return found
 
 

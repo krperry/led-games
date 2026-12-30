@@ -104,6 +104,18 @@ def smoothscale(surface: Surface, size) -> Surface:
     return new
 
 
+def rotozoom(surface: Surface, angle: float, scale: float) -> Surface:
+    """Turned against the clock, on a surface that is just big enough."""
+    surface.real()
+    turn = math.radians(angle)
+    wide, high = abs(math.cos(turn)), abs(math.sin(turn))
+    new = Surface((round((surface.w * wide + surface.h * high) * scale),
+                   round((surface.w * high + surface.h * wide) * scale)),
+                  SRCALPHA)
+    phone.add(phone.TURNED, new.number, surface.number, angle, scale)
+    return new
+
+
 # ---- shapes --------------------------------------------------------------
 class draw:
     @staticmethod

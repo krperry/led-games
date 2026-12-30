@@ -23,6 +23,7 @@ class Bind:
     shot: bool = False                   # can be taken back on the strip
     after: float = 0.5                   # seconds, for "long"
     call: Callable | None = None
+    also: int = 0                        # a second key at the same time
 
 
 @dataclass
@@ -370,6 +371,7 @@ def tank_battle(app, g, original):
 
 
 FIRE = object()        # in place of a call: the arrow while Space is down
+MORE = object()        # and this opens the list of the other actions
 
 
 def wrestling(app, g, original):
@@ -424,7 +426,9 @@ def for_app(app: Any, folder: str, swapped: bool = False) -> Layout:
         return MENU
     else:
         original = getattr(app, "original", None)
-        layout = GAMES[folder](app, app.game, original)
+        from ledphone import plays           # it needs this file first
+        layout = plays.layout(app, folder) if folder in plays.SPECS \
+            else GAMES[folder](app, app.game, original)
     if swapped:
         layout.swapped = True
         for zone in layout.zones:

@@ -13,7 +13,7 @@ from pathlib import Path
 SEPARATOR = "\x1f"
 # What each entry in ops means. Host.kt has the same list.
 (NEW, FREE, FILL, RECT, CIRCLE, LINE, POLYGON, ELLIPSE, ARC, BLIT, SCALED,
- TEXT, CLIP, SHOW) = range(1, 15)
+ TEXT, CLIP, SHOW, TURNED) = range(1, 16)
 FLICKS = {"short": 5.0, "regular": 8.0, "long": 12.0}    # millimeters
 PERCENT = (50, 75, 100, 125, 150, 175, 200, 250, 300, 350, 400)
 SPEEDS = {"as in Android": 0.0,

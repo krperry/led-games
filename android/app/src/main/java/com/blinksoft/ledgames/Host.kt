@@ -21,6 +21,7 @@ class Host(private val screen: GameScreen) {
     private val artist = Artist(view::show)
     private val mixer = Mixer(screen)
     private val speech = Speech(screen)
+    val pads = Pads(screen, ::send)
     @Volatile var result = -1            // of the game that was started
 
     // ---- events ----------------------------------------------------------
@@ -91,12 +92,17 @@ class Host(private val screen: GameScreen) {
         else motor.vibrate(VibrationEffect.createOneShot(12, 120))
     }
 
+    /** Shake a controller. False if it cannot. */
+    fun rumble(pad: Int, low: Float, high: Float, milliseconds: Int) =
+        pads.rumble(pad, low, high, milliseconds)
+
     /** "up", or "left" or "right" if the phone is held upright. */
     fun upIs() = holding.up()
 
-    fun startGame(folder: String) {
+    /** card is the game to play at the Card Table, or empty. */
+    fun startGame(folder: String, card: String) {
         result = -1
-        screen.runOnUiThread { screen.startGame(folder) }
+        screen.runOnUiThread { screen.startGame(folder, card) }
     }
 
     /** False if there is no email app. */
@@ -110,6 +116,7 @@ class Host(private val screen: GameScreen) {
     fun gameResult() = result
 
     fun close() {
+        pads.close()
         holding.watch(false)
         mixer.close()
         speech.close()

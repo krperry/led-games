@@ -9,11 +9,12 @@ import math
 import sys
 import time
 from collections import deque
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 import pygame as pg
 
 from ledphone import layouts
+from ledphone import pads
 from ledphone import phone
 from ledphone import reader
 from ledphone import words
@@ -69,7 +70,11 @@ class Screen:
     scale: float = 1.2                   # pixels of the screen for one of it
 
 
-def direction(dx: float, dy: float) -> str:
+def direction(dx: float, dy: float, corners: bool = False) -> str:
+    """With corners, a third of the circle is for the four diagonals."""
+    if corners and min(abs(dx), abs(dy)) > 0.577 * max(abs(dx), abs(dy)):
+        return ("down" if dy > 0 else "up") + (
+            "right" if dx > 0 else "left")
     if abs(dx) >= abs(dy):
         return "right" if dx > 0 else "left"
     return "down" if dy > 0 else "up"
@@ -88,7 +93,9 @@ class Engine:
         self.command: Key | None = None         # the last one that was heard
         self.command_tap: tuple[float, Key | None] = (-9.0, None)
         self.show_list = False
+        self.show_more = False
         self.keyboard = False                   # was a key used last?
+        self.pad = False                        # or a controller?
         self.shown = None                       # the keys on the screen
         self.looked = 0.0
         self.app = None
@@ -112,16 +119,25 @@ class Engine:
             self.down(bind.key)
             self.up(bind.key)
             self.up(pg.K_SPACE)
+        elif bind.call is layouts.MORE:
+            self.show_more = True
         elif bind.call:
             bind.call()
         else:
             self.down(bind.key, bind.mod)
+            if bind.also:                # a diagonal is two arrows
+                self.down(bind.also, bind.mod)
             if not bind.hold:
-                self.up(bind.key, bind.mod)
+                self.lift(bind)
+
+    def lift(self, bind: Bind) -> None:
+        self.up(bind.key, bind.mod)
+        if bind.also:
+            self.up(bind.also, bind.mod)
 
     def finish(self, bind: Bind | None) -> None:
         if bind and bind.hold:
-            self.up(bind.key, bind.mod)
+            self.lift(bind)
 
     def take_back(self, touch: Touch) -> None:
         """No shot. The other thumb goes on with what it was doing."""
@@ -139,11 +155,13 @@ class Engine:
         if kind == "T":
             number, action = int(rest[0]), int(rest[1])
             x, y, when = float(rest[2]), float(rest[3]), int(rest[4]) / 1000
-            self.keyboard = False
+            self.keyboard = self.pad = False
             (self.touch_down, self.touch_move, self.touch_up,
              self.touch_lost)[action](number, x, y, when)
         elif kind == "K":
             self.hardware_key(int(rest[0]), rest[1] == "1", int(rest[2]))
+        elif kind == "J":
+            self.controller(int(rest[0]), rest[1], rest[2:])
         elif kind == "M":
             x, y = self.to_picture(float(rest[0]), float(rest[1]))
             what = pg.MOUSEBUTTONDOWN if rest[2] == "1" else pg.MOUSEBUTTONUP
@@ -158,6 +176,7 @@ class Engine:
             self.back()
         elif kind == "F":
             self.forget()
+            pads.let_go()
             self.events.append(pg.event.Event(pg.WINDOWFOCUSLOST))
         elif kind == "S":
             numbers = [float(number) for number in rest]
@@ -166,12 +185,26 @@ class Engine:
         elif kind == "Q":
             self.events.append(pg.event.Event(pg.QUIT))
 
+    def controller(self, number: int, what: str, rest: list[str]) -> None:
+        """gamepad.py looks at the buttons by itself, through pygame. Here
+        are only the events of one that comes or goes."""
+        event, which, used = pads.raw(number, what, rest)
+        if event == "added":
+            self.events.append(pg.event.Event(pg.JOYDEVICEADDED,
+                                              device_index=which))
+        elif event == "removed":
+            self.pad = self.pad and bool(pads.found)
+            self.events.append(pg.event.Event(pg.JOYDEVICEREMOVED,
+                                              instance_id=which))
+        if used:
+            self.pad, self.keyboard = True, False
+
     def hardware_key(self, code: int, pressed: bool, mods: int) -> None:
         """A keyboard works just as it does on a computer."""
         key = pg.keys.FROM_ANDROID.get(code)
         if key is None:
             return
-        self.keyboard = True
+        self.keyboard, self.pad = True, False
         if key == pg.K_F9:
             self.show_list = self.show_list or pressed
         elif pressed:
@@ -334,7 +367,7 @@ class Engine:
         dy = touch.now[1] - touch.anchor[1]
         if math.hypot(dx, dy) < self.reach(touch):
             return
-        way = direction(dx, dy)
+        way = direction(dx, dy, "upleft" in touch.zone.binds)
         if touch.zone.turn:
             way = touch.zone.turn[way]
         if touch.state == "held" and way == touch.way:
@@ -660,6 +693,9 @@ def next_events(app=None) -> tuple[list, int]:
         engine.show_list = False
         if not isinstance(app, reader.ListPage):
             reader.show_gestures(app, engine)
+    if engine.show_more:
+        engine.show_more = False
+        reader.show_more(app, engine)
     if not engine.events:
         return [], 0
     # A game asks for Shift only once for all of these, so stop at a change.

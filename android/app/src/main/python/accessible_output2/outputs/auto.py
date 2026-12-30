@@ -1,10 +1,11 @@
 """Speech for the games: Android's own text to speech."""
+from ledphone import pads
 from ledphone import phone
 
 
 class Auto:
     def speak(self, text: str, interrupt: bool = True) -> None:
-        phone.host.say(str(text), bool(interrupt))
+        pads.say(str(text), bool(interrupt))
 
     output = speak
 
