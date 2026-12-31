@@ -63,6 +63,15 @@ def press(app, *keys, shift=False):
     return app.said[-1]
 
 
+def test_grave_and_backspace_say_the_last_message_again(app):
+    for page in (packmenu.MAIN, packmenu.SETTINGS):
+        app.page, app.message = page, f"Only in {page}."
+        for key in (K.K_BACKQUOTE, K.K_BACKSPACE):
+            app.said.clear()
+            assert press(app, key) == f"Only in {page}."
+            assert app.page == page and len(app.said) == 1
+
+
 def open_settings(app, line=None):
     app.page, app.place = packmenu.MAIN, LIST
     press(app, K.K_TAB, K.K_RETURN)

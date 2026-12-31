@@ -233,6 +233,8 @@ def check_mode(trip, line, mode):
         found = [asks[key] for key in codes if key in asks]
         lost = {key for key in asks if key not in codes
                 and asks[key] not in found}
+        if trip.folder == "led-boxing":
+            lost.discard(pygame.K_p)        # G tells it too
         if lost:
             problems.append(f"{line}: no way to press "
                             f"{sorted(map(pygame.key.name, lost))}")

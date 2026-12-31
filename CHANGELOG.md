@@ -3,6 +3,30 @@
 The version is in `menu.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.3.0-beta.2, 31 December 2026
+
+- In the games with arrow keys, the other keys are now on the left side of the
+  keyboard, so that your left hand reaches them while your right hand is on
+  the arrows. In most games the old keys still work too.
+- Grave, the key above Tab, says the last message again, in every game and in
+  the menu. Backspace still does it, and so do the other keys that did it
+  before, except T in Baseball.
+- W tells where you are in most of these games, in place of L. In Boxing,
+  Fencing, Karate and Wrestling, D tells where your opponent is, and G tells
+  what is going on.
+- T throws, passes or pitches in Football Advanced, Basketball Advanced,
+  Soccer Advanced and Baseball, in place of P. P still works.
+- In Football Advanced, G throws to the top receiver, where T did that before.
+- F, for freeze, stops the game in Football and Pinball. F, for fetch, takes a
+  loose puck or ball in the newer Hockey and Soccer games. F, for find, sends
+  a ping in the newer Sub Chase game.
+- T no longer tells the time in Basketball Advanced and Soccer Advanced. C
+  tells it in the original games, and S in the newer ones.
+- Some answers are together now, so you need fewer keys. The change notes and
+  the help of each game list all of its keys.
+- The card games, the board games and the puzzles keep their keys. Only in
+  Solitaire, G reads all columns, and O still works.
+
 ## 1.3.0-beta.1, 31 December 2026
 
 - **Game controllers are now off until you turn them on.** If you play with a

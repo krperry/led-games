@@ -12,6 +12,7 @@ from typing import Any, Callable
 import pygame
 
 import crashlog
+import dialog
 import gamepad
 import menu
 import together
@@ -139,7 +140,7 @@ class PackMenu(menu.Menu):
     def key(self, key: int, shift: bool = False) -> None:
         if self.deaf > 0 or self.playing:
             super().key(key)             # it does nothing, or says why
-        elif key == pygame.K_BACKSPACE:
+        elif key in dialog.AGAIN:
             self.say(self.message)
         elif key == pygame.K_F1:
             self.say(SETTING_KEYS if self.page == SETTINGS else KEYS)
@@ -311,7 +312,7 @@ class PackMenu(menu.Menu):
                     self.running = False
                 elif event.type == pygame.KEYDOWN:
                     if not event.mod & pygame.KMOD_ALT:   # Alt+F4, Alt+Tab
-                        self.key(event.key,
+                        self.key(dialog.key_of(event),
                                  bool(event.mod & pygame.KMOD_SHIFT))
                 elif event.type == pygame.MOUSEBUTTONDOWN \
                         and event.button == 1:

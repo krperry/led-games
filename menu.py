@@ -6,7 +6,9 @@ from typing import Any, Callable
 
 import pygame
 
-VERSION = "1.3.0-beta.1"                 # keep the same as pyproject.toml
+import dialog
+
+VERSION = "1.3.0-beta.2"                 # keep the same as pyproject.toml
 NAME = "LED Games Beta" if "-" in VERSION else "LED Games"
 WIDTH, HEIGHT = 1200, 900
 BLACK, WHITE, YELLOW = (10, 9, 12), (244, 244, 240), (255, 214, 64)
@@ -121,7 +123,7 @@ class Menu:
             self.choose()
         elif key == pygame.K_F1:
             self.say(KEYS)
-        elif key == pygame.K_BACKSPACE:
+        elif key in dialog.AGAIN:
             self.say(self.message)
         elif key == pygame.K_HOME:
             self.go_to(0)
@@ -274,7 +276,7 @@ class Menu:
                     self.running = False
                 elif event.type == pygame.KEYDOWN:
                     if not event.mod & pygame.KMOD_ALT:   # Alt+F4, Alt+Tab
-                        self.key(event.key)
+                        self.key(dialog.key_of(event))
                 elif event.type == pygame.MOUSEBUTTONDOWN:
                     if event.button == 1:
                         self.click(event.pos)
