@@ -33,7 +33,7 @@ KEYS = {"space": pg.K_SPACE, "enter": pg.K_RETURN, "delete": pg.K_DELETE,
         "minus": pg.K_MINUS, "slash": pg.K_SLASH, "period": pg.K_PERIOD,
         "up": pg.K_UP, "down": pg.K_DOWN, "left": pg.K_LEFT,
         "right": pg.K_RIGHT, "backspace": pg.K_BACKSPACE,
-        "escape": pg.K_ESCAPE, "f1": pg.K_F1}
+        "escape": pg.K_ESCAPE, "f1": pg.K_F1, "grave": pg.K_BACKQUOTE}
 CORNERS = {"upleft": (pg.K_UP, pg.K_LEFT, "home"),
            "upright": (pg.K_UP, pg.K_RIGHT, "page up"),
            "downleft": (pg.K_DOWN, pg.K_LEFT, "end"),
@@ -69,9 +69,9 @@ SPECS: dict[str, dict] = {
                         "wbgour",
         "*": "step more | t=space u=@die1 d=@die2 l=c r=x 2t=p | wbgoulvr"},
     "led-basketball-advanced": {
-        "PlayOriginal@choose": "none 2l=1 2u=2 2r=3 | l=1 u=2 r=3 | dlbts",
-        "PlayOriginal": "step/8 t=p 2l=1 2u=2 2r=3 | p=space | dlbts",
-        "*": "walk/8 t=p 2t=tab 2u=c | p=space+ | dlbgts"},
+        "PlayOriginal@choose": "none 2l=1 2u=2 2r=3 | l=1 u=2 r=3 | dwbcs",
+        "PlayOriginal": "step/8 t=t 2l=1 2u=2 2r=3 | p=space | dwbcs",
+        "*": "walk/8 t=t 2t=tab 2u=c | p=space+ | dlbgv"},
     "led-blackjack": {
         "PlayJackpot@bet": Pad(NUMBERS, (("Clear", "delete"),), "cutar",
                                digits="Type the bet"),
@@ -113,8 +113,8 @@ SPECS: dict[str, dict] = {
         "*": "step t=b 2l=s 2r=d 2u=t 2d=delete | p=space | wplmhr"},
     "led-football-advanced": {
         "PlayOriginal": "step t=t 2t=k | p=space | scd",
-        "*@huddle,set": "walk/8 t=2 2l=1 2r=3 h=k | p=space | ylds",
-        "*": "walk/8 t=t 2t=tab 2u=g 2d=b h=k | p=space | dlys"},
+        "*@huddle,set": "walk/8 t=2 2l=1 2r=3 h=k | p=space | yfds",
+        "*": "walk/8 t=t 2t=tab 2u=g 2d=b h=k | p=space | dfys"},
     "led-gin-rummy": {
         "PlayJackpot": Pad(
             NUMBERS, (("Draw or deal", "d"), ("Show", "s"), ("Change", "c"),
@@ -158,9 +158,9 @@ SPECS: dict[str, dict] = {
         "PlayPegs": "pick/8 | jump/8 | mlotr",
         "*": "pick/8 2t=u 2u=k more | jump/8 | mlotsr"},
     "led-pinball": {
-        "PlayWildfire@ready,shooting": "none 2l=1 2u=2 2r=3 | p=space+ | wtsp",
-        "*@ready,shooting": "none | p=space+ | wtsp",
-        "*": "none p=left+ | p=right+ | wtsp"},
+        "PlayWildfire@ready,shooting": "none 2l=1 2u=2 2r=3 | p=space+ | wtsf",
+        "*@ready,shooting": "none | p=space+ | wtsf",
+        "*": "none p=left+ | p=right+ | wtsf"},
     "led-poker": {
         "PlayDealer@draw,bet": Pad(NUMBERS, (("Clear", "delete"),), "cvusr",
                                    digits="Choose that card, or type the "
@@ -178,10 +178,10 @@ SPECS: dict[str, dict] = {
         "*": "step 2l=delete more | t=space r=page_down l=u u=v 2t=period | "
              "wlpotqnr"},
     "led-soccer-advanced": {
-        "PlayOriginal": "step/8 t=p 2t=tab 2u=h | p=space | dlbts",
-        "*": "walk/8 t=p 2t=tab | p=space+ | dlbgts"},
+        "PlayOriginal": "step/8 t=t 2t=tab 2u=v | p=space | dwbcs",
+        "*": "walk/8 t=t 2t=tab | p=space+ | dlbgv"},
     "led-solitaire": {
-        "*": "step 2l=delete more | t=enter u=f d=d l=u r=w 2t=e | holsir"},
+        "*": "step 2l=delete more | t=enter u=f d=d l=u r=w 2t=e | hglsir"},
     "led-spades": {"*": "step | t=enter u=n | thlbysar"},
     "led-tennis": {
         "PlayOriginal": Columns("left down right",
@@ -443,6 +443,7 @@ def more_words(folder: str, name: str, rows) -> list[tuple[int, str]]:
     """What has a key but no gesture, whatever the state."""
     known = key_words(folder, rows)
     have = {pg.K_RETURN, pg.K_SPACE, pg.K_F1, pg.K_BACKSPACE, pg.K_ESCAPE,
+            pg.K_BACKQUOTE,
             pg.K_UP, pg.K_DOWN, pg.K_LEFT, pg.K_RIGHT, *SAME.get(folder, ())}
     line = ""
     for spec in lines_for(folder, name).values():
@@ -461,7 +462,11 @@ def more_words(folder: str, name: str, rows) -> list[tuple[int, str]]:
 
 
 # Keys that only do again what others do.
-SAME = {"led-backgammon": [ord("y")], "led-brick-bounce": [
+# With two players W and S move somebody, so the questions use the others.
+SAME = {"led-basketball-advanced": [*map(ord, "ws")],
+        "led-soccer-advanced": [*map(ord, "ws")],
+        "led-football-advanced": [*map(ord, "wc")],
+        "led-backgammon": [ord("y")], "led-brick-bounce": [
             pg.K_UP],
         "led-merlin": [ord("t"), ord("k")], "led-tennis": [pg.K_UP],
         "led-pinball": [*map(ord, "adz"), pg.K_SLASH, pg.K_DOWN],

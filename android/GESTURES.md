@@ -40,7 +40,7 @@ also fire or shoot.
 
 Top strip:
 
-- Tap: the last message again (Backspace; T in Baseball, R in Football)
+- Tap: the last message again (Backspace; R in Football)
 - Flick right: the first question. Flick right again: the next one.
 - Flick left: the last question in the list, then backward.
 - Flick up: what to do now. Again: the full help page (F1)
@@ -90,7 +90,7 @@ Original:
 - Right side, tap: start (Space bar)
 - Right side, flick up: higher gear (Up Arrow)
 - Right side, flick down: lower gear (Down Arrow)
-- Questions: other cars (D), your lane (L), time (S), everything (G)
+- Questions: other cars (D), your lane (W), time (S), everything (G)
 
 Extended:
 
@@ -100,7 +100,7 @@ Extended:
 - Right side, flick up and hold: go faster (Up Arrow)
 - Right side, flick down and hold: brake (Down Arrow)
 - Right side, flick left or right: low or high gear, if gears are on (G)
-- Questions: traffic (T), score and time (S), lane (L), speed (V), numbers (K)
+- Questions: traffic (T), score and time (S), lane (W), speed (V), numbers (K)
 
 ## Backgammon
 
@@ -154,12 +154,12 @@ In all the other games:
 
 ## Baseball
 
-- Left side, tap when the game waits: pitch (P)
+- Left side, tap when the game waits: pitch (T)
 - Left side, press and hold after a hit: run. Let go to stop (R)
 - Left side, tap after three outs: next half inning (Enter)
 - Left side, tap when the game is over: go on (Enter)
 - Right side, press: swing (Space bar)
-- Questions: score (S), count (C), bases (B), inning (I), batting numbers (K),
+- Questions: score and inning (S), count (C), bases (B), batting numbers (K),
   everything (G)
 
 The left side does what fits the moment. The right side only ever swings, so
@@ -171,7 +171,7 @@ Original:
 
 - Left side, flick any way: one step. The first one starts (arrows)
 - Right side, press: shoot (Space bar)
-- Questions: where you are and if the way is clear (L), defenders (D), 24
+- Questions: where you are and if the way is clear (W), defenders (D), 24
   seconds (T), ball or basket (B), quarter and clock (C), score (S),
   everything (G)
 
@@ -181,7 +181,7 @@ Extended:
 - Right side, press: start your turn (Space bar)
 - Right side, press and hold, let go on the bell: shoot (Space bar)
 - Right side, press while the ball is loose: jump for the rebound (R)
-- Questions: defenders (D), where you are (L), seconds to shoot (T), hoop (B),
+- Questions: defenders (D), where you are (W), seconds to shoot (T), hoop (B),
   quarter (C), score (S), shooting numbers (K), everything (G)
 
 ## Basketball Advanced
@@ -191,7 +191,7 @@ In the original game:
 - Left side, flick any way: one step; two together for a diagonal (arrows)
 - Left side, flick across a corner: one step that way (Home, End, Page Up,
   Page Down)
-- Left side, tap: pass (P)
+- Left side, tap: pass (T)
 - Left side, two-finger flick left: your defense: man to man (1)
 - Left side, two-finger flick up: your defense: zone (2)
 - Left side, two-finger flick right: your defense: press (3)
@@ -202,7 +202,7 @@ In the original game:
 - While you choose the defense, right side, flick right: your defense: press
   (3)
 - Questions: where the defenders are (D); where you are, and what a shot is
-  worth (L); where your team-mate is (B); time, and the 24 seconds (T); score
+  worth (W); where your team-mate is (B); time, and the 24 seconds (C); score
   (S); what happened last (R)
 - Left side, tap when the game is over: go to the menu (Enter)
 
@@ -211,7 +211,7 @@ In all the other games:
 - Left side, flick any way and hold: run. Hold them, and two together for a
   diagonal (arrows)
 - Left side, flick across a corner and hold: run that way (two arrows)
-- Left side, tap: pass (P)
+- Left side, tap: pass (T)
 - Left side, two-finger tap: the other team-mate. On defense: another defender
   (Tab)
 - Left side, two-finger flick up: call a screen (C)
@@ -219,7 +219,7 @@ In all the other games:
   defense: reach for the ball (Space bar)
 - Questions: where the defenders are (D); where you and the ball are (L);
   where your team-mates are, and who is open (B); where the basket is, and the
-  chance of a shot (G); score and time (T); score (S); what happened last (R)
+  chance of a shot (G); score and time (V); what happened last (R)
 - Left side, tap when the game is over: go to the menu (Enter)
 
 ## Blackjack
@@ -278,8 +278,8 @@ Original:
 - Right side, tap: let the ball roll (Space bar)
 - Right side, flick left or right and hold during the roll: tilt. A short
   flick is one column (A, D)
-- Questions: pins that stand (P), score (S), frames (F), ball (L),
-  everything (G)
+- Questions: pins that stand (P), score (S), frames (F), ball (W), everything
+  (G)
 
 Extended:
 
@@ -299,8 +299,8 @@ Original, one boxer:
 - Left side, flick left or right: change the lane (Left, Right Arrow)
 - Right side, tap: start the round, then punch (Space bar)
 - Right side, flick down and hold: block. Let go to stop (X)
-- Questions: where both are (L), what both are doing (P), score (S), time (T),
-  everything (G)
+- Questions: where both are (D), score (S), time (T), everything, also what
+  both are doing (G)
 
 Original, two boxers. Lay the phone flat between you, a player at each short
 end. Each has the half nearest to them, and up is toward the other player:
@@ -319,7 +319,7 @@ Extended:
 - Right side, flick down and hold: guard (X)
 - Right side, flick left: step away, or the way the left thumb holds (C)
 - Right side, flick right: feint, with the advanced moves (V)
-- Questions: opponent (L), what both are doing (P), energy and balance (E),
+- Questions: opponent (D), what both are doing (G), energy and balance (E),
   score (S), time (T), numbers (K)
 
 ## Brain Baffler
@@ -684,7 +684,7 @@ In all the other games:
 - Right side, flick up: long touch (Z)
 - Right side, flick down: defend (X)
 - Right side, flick left: step back, or the way the left thumb holds (C)
-- Questions: opponent (L), what both are doing (P), energy (E), score (S),
+- Questions: opponent (D), what both are doing (G), energy (E), score (S),
   time (T), numbers (K)
 
 ## Football
@@ -699,7 +699,7 @@ In all the other games:
   with an arrow)
 - Left side, two-finger tap: also hear the rows beside you, on or off (F2)
 - Left side, tap when the game is over: back to the menu (Enter)
-- Top strip, hold for one second: pause, and hold again to go on (P)
+- Top strip, hold for one second: pause, and hold again to go on (F)
 - Questions: score and time (C). As now, it also sets up the next play, and
   does nothing during a play.
 
@@ -734,7 +734,7 @@ In all the other games:
 - Before the snap, left side, tap: choose a short pass (2)
 - Before the snap, left side, two-finger flick left: choose a run (1)
 - Before the snap, left side, two-finger flick right: choose a long pass (3)
-- Questions: where the defenders are (D); the receivers and their routes (L);
+- Questions: where the defenders are (D); the receivers and their routes (F);
   down, yards to go and place (Y); score and time (S); what happened last (R)
 - Left side, tap when the game is over: go to the menu (Enter)
 
@@ -856,7 +856,7 @@ Original. Three wide columns, one for each button:
 - Middle column, press: middle button (Down Arrow)
 - Right column, press: right button (Right Arrow)
 - Any column, press: start
-- Questions: where everything is (L), time or coins left (T), score (S)
+- Questions: where everything is (W), time or coins left (T), score (S)
 
 Extended. Four wide columns, one for each track:
 
@@ -869,7 +869,7 @@ Extended. Four wide columns, one for each track:
 - Docking rings, flick left or right anywhere: move the pod one track (Left,
   Right Arrow)
 - Docking rings, flick down anywhere: dock (Space bar)
-- Questions: what is falling (P), misses (M), score (G)
+- Questions: what is falling (W), score and misses (G)
 
 ## Hearts
 
@@ -890,8 +890,8 @@ Original:
 
 - Left side, flick any way: one step. The first one starts (arrows)
 - Right side, press: shoot (Space bar)
-- Questions: where you are and if the way is clear (L), defense (D), puck or
-  net (B), penalty (N), clock (C), score (S), everything (G)
+- Questions: where you are and if the way is clear (W), defense (D), puck or
+  net (B), clock and penalty (C), score (S), everything (G)
 
 Extended:
 
@@ -901,13 +901,13 @@ Extended:
 - Right side, press and hold, let go on the bell: shoot (Space bar)
 - Left side, flick up or down while the right thumb holds: aim higher or lower
   (Up, Down Arrow)
-- Right side, press while the puck is loose: take it (P)
+- Right side, press while the puck is loose: take it (F)
 - Left side, two-finger tap: next part of the net (X)
 - Left side, two-finger flick up: change the bank shot (B)
 - As goalie, left side, flick up or down and hold: move (Up, Down Arrow)
 - Face-off for two players: left side is Home, right side is Visitor (Q, P)
-- Questions: defenders (D), where you are (L), net and aim (G), time (T),
-  power play (N), score (S), numbers (K)
+- Questions: defenders (D), where you are (W), net and aim (G), time and power
+  play (T), score (S), numbers (K)
 
 ## Karate
 
@@ -919,8 +919,8 @@ Extended:
 - Right side, flick right: feint, with the advanced moves (V)
 - Right side, two-finger flick up or down: high or low, with the advanced
   moves (E, Q)
-- Questions: opponent (L), what both are doing and energy (P), score (S),
-  time (T), numbers (K)
+- Questions: opponent (D), what both are doing and energy (G), score (S), time
+  (T), numbers (K)
 
 ## Lantern
 
@@ -929,7 +929,7 @@ Extended:
 - Left side, flick down and hold: brake (Down Arrow)
 - Left side, hold two fingers: turn toward the nearest target by itself (F)
 - Right side, press: start, then shoot. Hold to go on shooting (Space bar)
-- Questions: what is near (D), sparks (G), hull (E), how you drift (L), score
+- Questions: what is near (D), sparks (G), hull (E), how you drift (W), score
   (S), numbers (K)
 
 ## Maze
@@ -1112,7 +1112,7 @@ In the original game:
 - Before the ball is in play, right side, press and hold: the shooter: hold it
   and let go (Space bar)
 - Questions: where the ball is (W); what is lit (T); score (S); stop the ball
-  and hear the table, and go on (P); what happened last (R)
+  and hear the table, and go on (F); what happened last (R)
 - Left side, tap when the game is over: go to the menu (Enter)
 
 In all the other games:
@@ -1122,7 +1122,7 @@ In all the other games:
 - Before the ball is in play, right side, press and hold: the shooter: hold it
   and let go (Space bar)
 - Questions: where the ball is (W); what is lit (T); score (S); stop the ball
-  and hear the table, and go on (P); what happened last (R)
+  and hear the table, and go on (F); what happened last (R)
 - Left side, tap when the game is over: go to the menu (Enter)
 
 ## Poker
@@ -1244,7 +1244,7 @@ Original:
 - Right side, tap: start (Space bar)
 - Right side, flick down: faster (Down Arrow)
 - Right side, flick up: slower (Up Arrow)
-- Questions: flags (D), lane (L), time (S), everything (G)
+- Questions: flags (D), lane (W), time (S), everything (G)
 
 Extended:
 
@@ -1254,8 +1254,8 @@ Extended:
 - Right side, flick down and hold: brake (Down Arrow)
 - Right side, two-finger tap before the start: look at the course (P)
 - Right side, two-finger tap after the finish: the same course again (R)
-- Questions: next gate (G), lane (L), speed (V), score and time (S),
-  numbers (K)
+- Questions: next gate (G), lane (W), speed (V), score and time (S), numbers
+  (K)
 
 Up and down mean opposite things in the two types, because the keys do.
 
@@ -1265,9 +1265,9 @@ Original:
 
 - Left side, flick any way: one step. The first one starts (arrows)
 - Right side, press: kick (Space bar)
-- Questions: where you are and if the way is clear (L), goalkeeper and
-  blockers (D), ball or goal (B), time for this attack (T), clock (C),
-  score (S), everything (G)
+- Questions: where you are and if the way is clear (W), goalkeeper and
+  blockers (D), ball or goal (B), time for this attack (T), clock (C), score
+  (S), everything (G)
 
 Extended:
 
@@ -1277,10 +1277,10 @@ Extended:
 - Right side, press and hold, let go on the bell: shoot (Space bar)
 - Left side, flick up or down while the right thumb holds, or before a
   penalty: aim higher or lower (Up, Down Arrow)
-- Right side, press while the ball is loose: take it (P)
+- Right side, press while the ball is loose: take it (F)
 - Left side, two-finger tap: next part of the goal (X)
 - As goalkeeper, left side, flick up or down and hold: move (Up, Down Arrow)
-- Questions: defenders (D), where you are (L), goal and aim (G), time (T),
+- Questions: defenders (D), where you are (W), goal and aim (G), time (T),
   score (S), numbers (K)
 
 ## Soccer Advanced
@@ -1290,13 +1290,13 @@ In the original game:
 - Left side, flick any way: one step; two together for a diagonal (arrows)
 - Left side, flick across a corner: one step that way (Home, End, Page Up,
   Page Down)
-- Left side, tap: pass (P)
+- Left side, tap: pass (T)
 - Left side, two-finger tap: move your team-mate, or yourself again (pro)
   (Tab)
-- Left side, two-finger flick up: a high or a low kick (H)
+- Left side, two-finger flick up: a high or a low kick (V)
 - Right side, press: shoot, or start with a pass (Space bar)
 - Questions: where the defenders and the goalkeeper are (D); where you are,
-  and the section (L); where your team-mate is (B); time (T); score (S); what
+  and the section (W); where your team-mate is (B); time (C); score (S); what
   happened last (R)
 - Left side, tap when the game is over: go to the menu (Enter)
 
@@ -1305,14 +1305,14 @@ In all the other games:
 - Left side, flick any way and hold: run. Hold them, and two together for a
   diagonal (arrows)
 - Left side, flick across a corner and hold: run that way (two arrows)
-- Left side, tap: pass (P)
+- Left side, tap: pass (T)
 - Left side, two-finger tap: the other team-mate. On defense: another defender
   (Tab)
 - Right side, press and hold: start. Hold it for a shot, and let go. On
   defense: reach for the ball (Space bar)
 - Questions: where the defenders are (D); where you and the ball are (L);
   where your team-mates are, and who is open (B); the goal, the goalkeeper and
-  your aim (G); score and time (T); score (S); what happened last (R)
+  your aim (G); score and time (V); what happened last (R)
 - Left side, tap when the game is over: go to the menu (Enter)
 
 ## Solitaire
@@ -1328,7 +1328,7 @@ In all the other games:
 - Right side, two-finger tap: send home all cards that can go (E)
 - Left side, two-finger flick down: a list of more actions: the same deal
   again
-- Questions: this pile (H); all columns (O); the moves you can see (L); home,
+- Questions: this pile (H); all columns (G); the moves you can see (L); home,
   moves and stock (S); hint (I); what happened last (R)
 - Right side, tap when the game is over: go to the menu (Enter)
 
@@ -1339,7 +1339,7 @@ Original:
 - Left side, flick left or right: move the guidance control, and a flying
   missile (Left, Right Arrow)
 - Right side, press: start, then fire (Space bar)
-- Questions: attackers (D), lane and missile (L), score (S), everything (G)
+- Questions: attackers (D), lane and missile (W), score (S), everything (G)
 
 Extended:
 
@@ -1347,8 +1347,7 @@ Extended:
 - Left side, flick up: raise the shield (Up Arrow)
 - Right side, press before a wave or after the game: go on (Enter)
 - Right side, press during a wave: send up a pulse (Space bar)
-- Questions: what is coming (L), energy and shields (E), station (H),
-  score (S)
+- Questions: what is coming (D), energy, shields and station (E), score (S)
 
 ## Spades
 
@@ -1372,7 +1371,7 @@ Extended:
 - Right side, flick down and hold: guard (X)
 - Right side, flick left: quick step away, or the way the left thumb holds (C)
 - Questions: challengers (D), tokens and exits (G), what is around you (B),
-  where you are (L), charge and energy (E), score (S), time (T), numbers (K)
+  where you are (W), charge and energy (E), score (S), time (T), numbers (K)
 
 ## Sub Chase
 
@@ -1380,19 +1379,19 @@ Original:
 
 - Left side, flick any way: one step (arrows)
 - Right side, press: start, then drop a depth charge (Space bar)
-- Questions: torpedo (T), what the beeps mean (B), your place (L), points and
+- Questions: torpedo (T), what the beeps mean (B), your place (W), points and
   charges (S), everything (G)
 
 Extended:
 
 - Left side, flick any way and hold: steer (arrows)
-- Left side, tap: ping (P)
+- Left side, tap: ping (F)
 - Left side, two-finger tap: passive sonar on or off (T)
 - Right side, short press: start, then drop a marker below you (Space bar)
 - Right side, press and hold, left thumb flicks, let go: aim the marker and
   drop it (Space bar with arrows)
-- Questions: last echo (G), incoming pulses (I), place (L), markers (A),
-  hull (H), score and time (S)
+- Questions: last echo (G), incoming pulses (D), place (W), markers (A), hull
+  (E), score and time (S)
 
 ## Tank Battle
 
@@ -1401,7 +1400,7 @@ Original:
 - Left side, flick any way: one step (arrows)
 - Right side, tap: start the clock (Space bar)
 - Right side, flick any way: fire that way (Space bar held, with an arrow)
-- Questions: way to the enemy (E), mines (M), place (L), score and time (S),
+- Questions: way to the enemy (E), mines (F), place (W), score and time (S),
   everything (G)
 
 Extended:
@@ -1409,8 +1408,8 @@ Extended:
 - Left side, flick any way and hold: drive (arrows)
 - Right side, tap: start, then send a pulse the way you face (Space bar)
 - Right side, flick left or right: turn on the spot (Z, X)
-- Questions: rivals (D), what is around you (M), the way you face (G),
-  place (L), shields (H), score and time (S), numbers (K)
+- Questions: rivals (D), what is around you (F), the way you face (G), place
+  (W), shields (E), score and time (S), numbers (K)
 
 ## Tennis
 
@@ -1470,7 +1469,7 @@ In Which card is higher?:
 - Right side, flick down: stand firm. In a contest: resist (X)
 - Right side, flick left: release, or slip out (C)
 - Right side, flick up: strong control, with the advanced moves (Z)
-- Questions: what is going on and what works now (P), opponent (L), energy and
+- Questions: what is going on and what works now (G), opponent (D), energy and
   grip (E), score (S), time (T), numbers (K)
 
 The five fighting games share these places: tap for quick, up for strong, down

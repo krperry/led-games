@@ -2,6 +2,7 @@
 F = 1 << 30                              # keys that make no character
 K_BACKSPACE, K_TAB, K_RETURN, K_ESCAPE, K_SPACE = 8, 9, 13, 27, 32
 K_QUOTE, K_COMMA, K_MINUS, K_PERIOD, K_SLASH = 39, 44, 45, 46, 47
+KSCAN_GRAVE = 53                         # the place of the key above Tab
 K_SEMICOLON, K_EQUALS, K_LEFTBRACKET, K_BACKSLASH = 59, 61, 91, 92
 K_RIGHTBRACKET, K_BACKQUOTE, K_DELETE = 93, 96, 127
 K_CAPSLOCK = F | 57

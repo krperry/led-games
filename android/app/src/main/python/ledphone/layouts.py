@@ -126,33 +126,33 @@ TYPING = {"2right": ENTER, "2left": Bind(pg.K_BACKSPACE), "2tap": SPACE,
 def auto_race(app, g, original):
     if original:
         return halves(SIDES, {"tap": SPACE, **arrows(False, "up down")},
-                      "dlsg")
+                      "dwsg")
     return halves(SIDES_HELD, {
         "tap": SPACE, **arrows(True, "up down"),
-        "left": Bind(pg.K_g), "right": Bind(pg.K_g)}, "tslvk")
+        "left": Bind(pg.K_g), "right": Bind(pg.K_g)}, "tswvk")
 
 
 def baseball(app, g, original):
     if g.state in ("half", "over"):
         left = {"tap": ENTER}
     elif g.state == "ready":
-        left = {"tap": Bind(pg.K_p)}
+        left = {"tap": Bind(pg.K_t)}
     else:
         left = {"press": Bind(pg.K_r, True)}
-    return halves(left, PRESS, "scbikg", repeat=Bind(pg.K_t))
+    return halves(left, PRESS, "scbkg", repeat=Bind(pg.K_BACKQUOTE))
 
 
 def basketball(app, g, original):
     if original:
-        return halves(STEP, PRESS, "ldtbcsg")
+        return halves(STEP, PRESS, "wdtbcsg")
     return halves(WALK, {"press": Bind(pg.K_r)} if g.state == "loose"
-                  else SHOT, "dltbcskg")
+                  else SHOT, "dwtbcskg")
 
 
 def bowling(app, g, original):
     if original:
         return halves(SIDES, {"tap": SPACE, "left": Bind(pg.K_a, True),
-                              "right": Bind(pg.K_d, True)}, "psflg")
+                              "right": Bind(pg.K_d, True)}, "psfwg")
     side = ({"left": Bind(pg.K_a), "right": Bind(pg.K_d)}
             if g.state == "roll" else SIDES)
     return halves({**side, "down": Bind(pg.K_DOWN)}, SHOT, "psfkg")
@@ -169,10 +169,10 @@ def boxing(app, g, original):
     if not original:
         return halves(WALK, {
             "tap": SPACE, "up": Bind(pg.K_z), "down": Bind(pg.K_x, True),
-            "left": Bind(pg.K_c), "right": Bind(pg.K_v)}, "lpestk")
+            "left": Bind(pg.K_c), "right": Bind(pg.K_v)}, "dgestk")
     if not getattr(original, "two", False):
         return halves(STEP, {"tap": SPACE, "down": Bind(pg.K_x, True)},
-                      "lpstg")
+                      "dstg")
     start = g.state in ("ready", "over")
 
     def fists(up, down, left, right, punch, block):
@@ -244,7 +244,7 @@ def fencing(app, g, original):
     return halves({**SIDES_HELD, "up": Bind(pg.K_w), "down": Bind(pg.K_q)},
                   {"tap": SPACE, "up": Bind(pg.K_z),
                    "down": Bind(pg.K_x, True), "left": Bind(pg.K_c)},
-                  "lpestk")
+                  "dgestk")
 
 
 def football(app, g, original):
@@ -255,7 +255,7 @@ def football(app, g, original):
         **{"2" + way: Bind(bind.key, mod=SHIFT)
            for way, bind in STEP.items()}},
         {"press": ahead}, "c", repeat=Bind(pg.K_r),
-        stop=Bind(pg.K_p, after=1.0))
+        stop=Bind(pg.K_f, after=1.0))
 
 
 def golf(app, g, original):
@@ -279,26 +279,26 @@ def gravity(app, g, original):
     if original:
         names = ("Left", "Middle", "Right")
         if g.state == "over":
-            return columns([{"tap": ENTER}] * 3, {}, names, "lts")
+            return columns([{"tap": ENTER}] * 3, {}, names, "wts")
         return columns([{"press": Bind(key, True)} for key in (
-            pg.K_LEFT, pg.K_DOWN, pg.K_RIGHT)], {}, names, "lts")
+            pg.K_LEFT, pg.K_DOWN, pg.K_RIGHT)], {}, names, "wts")
     names, tracks = "1234", [pg.K_a, pg.K_s, pg.K_d, pg.K_f]
     if g.state != "play":
-        return columns([{"tap": ENTER}] * 4, {}, names, "pmg")
+        return columns([{"tap": ENTER}] * 4, {}, names, "wg")
     if g.rules.mode == "Bounce relay":
         return columns([{"press": Bind(key)} for key in tracks], {}, names,
-                       "pmg")
+                       "wg")
     shared = dict(SIDES)
     if g.rules.mode == "Docking rings":
         shared["down"] = SPACE
     return columns([{"tap": Bind(key)} for key in tracks], shared, names,
-                   "pmg")
+                   "wg")
 
 
 def hockey(app, g, original):
     if original:
-        return halves(STEP, PRESS, "ldbncsg")
-    questions = "dlgtnsk"
+        return halves(STEP, PRESS, "wdbcsg")
+    questions = "dwgtsk"
     if g.state == "face" and not g.solo:
         return Layout([
             Zone("left half", (0, STRIP, 0.5, 1), {"press": Bind(pg.K_q)},
@@ -306,7 +306,7 @@ def hockey(app, g, original):
             Zone("right half", (0.5, STRIP, 1, 1), {"press": Bind(pg.K_p)},
                  label="Visitor")], ask(questions))
     return halves({**WALK, "2tap": Bind(pg.K_x), "2up": Bind(pg.K_b)},
-                  {"press": Bind(pg.K_p)} if g.state == "loose" else SHOT,
+                  {"press": Bind(pg.K_f)} if g.state == "loose" else SHOT,
                   questions)
 
 
@@ -314,50 +314,50 @@ def karate(app, g, original):
     return halves(WALK, {
         "tap": SPACE, "up": Bind(pg.K_z), "down": Bind(pg.K_x, True),
         "left": Bind(pg.K_c), "right": Bind(pg.K_v), "2up": Bind(pg.K_e),
-        "2down": Bind(pg.K_q)}, "lpstk")
+        "2down": Bind(pg.K_q)}, "dgstk")
 
 
 def lantern(app, g, original):
-    return halves({**WALK, "2hold": Bind(pg.K_f, True)}, PRESS, "dgelsk")
+    return halves({**WALK, "2hold": Bind(pg.K_f, True)}, PRESS, "dgewsk")
 
 
 def ski_slalom(app, g, original):
     if original:
         return halves(SIDES, {"tap": SPACE, **arrows(False, "up down")},
-                      "dlsg")
+                      "dwsg")
     return halves(SIDES_HELD, {
         "tap": SPACE, **arrows(True, "up down"),
-        "2tap": Bind(pg.K_r if g.state == "over" else pg.K_p)}, "glvsk")
+        "2tap": Bind(pg.K_r if g.state == "over" else pg.K_p)}, "gwvsk")
 
 
 def soccer(app, g, original):
     if original:
-        return halves(STEP, PRESS, "ldbtcsg")
+        return halves(STEP, PRESS, "wdbtcsg")
     return halves({**WALK, "2tap": Bind(pg.K_x)},
-                  {"press": Bind(pg.K_p)} if g.state == "loose" else SHOT,
-                  "dlgtsk")
+                  {"press": Bind(pg.K_f)} if g.state == "loose" else SHOT,
+                  "dwgtsk")
 
 
 def space_defense(app, g, original):
     if original:
-        return halves(SIDES, PRESS, "dlsg")
+        return halves(SIDES, PRESS, "dwsg")
     return halves({**SIDES, "up": Bind(pg.K_UP)}, {
         "press": Bind(pg.K_SPACE if g.state == "play" else pg.K_RETURN)},
-        "lehs")
+        "des")
 
 
 def street_fighting(app, g, original):
     return halves(WALK, {
         "tap": SPACE, "up": Bind(pg.K_z), "down": Bind(pg.K_x, True),
-        "left": Bind(pg.K_c)}, "dgblestk")
+        "left": Bind(pg.K_c)}, "dgbwestk")
 
 
 def sub_chase(app, g, original):
     if original:
-        return halves(STEP, PRESS, "tblsg")
+        return halves(STEP, PRESS, "tbwsg")
     # While the right thumb aims, a flick moves the aim by one place.
     return halves({**(WALK if g.aim is None else STEP),
-                   "tap": Bind(pg.K_p), "2tap": Bind(pg.K_t)}, SHOT, "gilahs")
+                   "tap": Bind(pg.K_f), "2tap": Bind(pg.K_t)}, SHOT, "gdwaes")
 
 
 def tank_battle(app, g, original):
@@ -365,9 +365,9 @@ def tank_battle(app, g, original):
         def fire(way):
             return Bind(getattr(pg, f"K_{way.upper()}"), call=FIRE)
         return halves(STEP, {"tap": SPACE, **{
-            way: fire(way) for way in STEP}}, "emlsg")
+            way: fire(way) for way in STEP}}, "efwsg")
     return halves(WALK, {"tap": SPACE, "left": Bind(pg.K_z),
-                         "right": Bind(pg.K_x)}, "dmglhsk")
+                         "right": Bind(pg.K_x)}, "dfgwesk")
 
 
 FIRE = object()        # in place of a call: the arrow while Space is down
@@ -377,7 +377,7 @@ MORE = object()        # and this opens the list of the other actions
 def wrestling(app, g, original):
     return halves(WALK, {
         "tap": SPACE, "up": Bind(pg.K_z), "down": Bind(pg.K_x),
-        "left": Bind(pg.K_c)}, "plestk")
+        "left": Bind(pg.K_c)}, "gdestk")
 
 
 GAMES = {

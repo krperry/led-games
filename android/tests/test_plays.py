@@ -212,7 +212,7 @@ def test_every_key_can_be_reached(play, folder, line):
     app, name = player.app, type(player.app.now).__name__
     makers = {maker.__name__: maker for maker, _ in app.PLAYS.values()}
     rows = plays.rows_for(folder, type(app.now), makers)
-    have = {pg.K_F1, pg.K_BACKSPACE, pg.K_ESCAPE}
+    have = {pg.K_F1, pg.K_BACKSPACE, pg.K_BACKQUOTE, pg.K_ESCAPE}
     listed = False
     for spec in plays.lines_for(folder, name).values():
         have |= plays.reach(plays.build(spec, app))

@@ -225,7 +225,7 @@ class Engine:
             self.down(pg.K_ESCAPE, SHIFT)
         elif self.folder == "led-football" and app.game.state == "live" \
                 and not app.paused:
-            self.down(pg.K_p)            # Escape would lose the game
+            self.down(pg.K_f)            # Escape would lose the game
         else:
             self.down(pg.K_ESCAPE)
 

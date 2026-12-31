@@ -311,7 +311,7 @@ TABLE = [
                                   "up": pg.K_UP}, {"tap": pg.K_RETURN}),
     ("led-street-fighting", None, STEPS, {"tap": pg.K_SPACE, **FIGHT}),
     ("led-sub-chase", True, STEPS, {"tap": pg.K_SPACE}),
-    ("led-sub-chase", False, {**STEPS, "tap": pg.K_p, "2tap": pg.K_t},
+    ("led-sub-chase", False, {**STEPS, "tap": pg.K_f, "2tap": pg.K_t},
      {"tap": pg.K_SPACE}),
     ("led-tank-battle", True, STEPS, {"tap": pg.K_SPACE}),
     ("led-tank-battle", False, STEPS, {
@@ -319,7 +319,7 @@ TABLE = [
     ("led-wrestling", None, STEPS, {"tap": pg.K_SPACE, **FIGHT}),
     ("led-football", None, {**STEPS, "tap": pg.K_s, "2tap": pg.K_F2,
                             "2up": pg.K_UP}, {"tap": pg.K_RIGHT}),
-    ("led-baseball", None, {"tap": pg.K_p}, {})]
+    ("led-baseball", None, {"tap": pg.K_t}, {})]
 
 
 @pytest.mark.parametrize("folder, kind, left, right", TABLE, ids=[
@@ -471,7 +471,7 @@ def test_baseball_left_side_fits_the_moment(play):
     player = open_game(play, "led-baseball", None)
     game = player.game
     player.tap(*L)
-    assert player.since() == [pg.K_p]
+    assert player.since() == [pg.K_t]
     game.state = "live"
     ran = []
     game.run = ran.append
