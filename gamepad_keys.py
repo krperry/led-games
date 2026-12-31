@@ -57,8 +57,8 @@ SPLIT = {
     "led-fencing": {"q": "One zone down", "w": "One zone up"},
     "led-karate": {"q": "Low", "e": "High"},
     "led-bowling": {"a": "To the left", "d": "To the right"},
-    "led-football-advanced": {"t": "Pass to the top receiver",
-                              "b": "Pass to the bottom receiver"},
+    "led-football-advanced": {"g": "Throw to the top receiver",
+                              "b": "Throw to the bottom receiver"},
     "led-codebreaker": {"home": "The first guess", "end": "The last guess"},
     "led-memory-match": {"home": "The start of the row",
                          "end": "The end of the row"},
@@ -341,8 +341,8 @@ SPECS: dict[str, dict[str, str]] = {
         "PlayLights": "a=space x=w y=p lb=l rb=c",
         "*": "a=space b=delete x=b y=h lb=w rb=p lt=l rt=m"},
     "led-football-advanced": {
-        "PlayOriginal": "a=space b=p x=k y=d lb=c rb=s",
-        "*": "a=space b=@long x=@run y=@short lb=t rb=b lt=l rt=k eight"},
+        "PlayOriginal": "a=space b=t x=k y=d lb=c rb=s",
+        "*": "a=space b=@long x=@run y=@short lb=g rb=b lt=l rt=k eight"},
     "led-gin-rummy": {
         "PlayJackpot": "a=enter b=delete x=s y=h lb=d rb=m lt=k rt=enter "
                        "typing",

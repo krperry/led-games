@@ -112,9 +112,9 @@ SPECS: dict[str, dict] = {
         "PlayLights": "none | p=space+ | wplcr",
         "*": "step t=b 2l=s 2r=d 2u=t 2d=delete | p=space | wplmhr"},
     "led-football-advanced": {
-        "PlayOriginal": "step t=p 2t=k | p=space | scd",
+        "PlayOriginal": "step t=t 2t=k | p=space | scd",
         "*@huddle,set": "walk/8 t=2 2l=1 2r=3 h=k | p=space | ylds",
-        "*": "walk/8 t=p 2t=tab 2u=t 2d=b h=k | p=space | dlys"},
+        "*": "walk/8 t=t 2t=tab 2u=g 2d=b h=k | p=space | dlys"},
     "led-gin-rummy": {
         "PlayJackpot": Pad(
             NUMBERS, (("Draw or deal", "d"), ("Show", "s"), ("Change", "c"),
@@ -390,8 +390,8 @@ OWN = {
     "led-darts": {"s": "Single", "d": "Double", "t": "Triple"},
     "led-football-advanced": {
         "1": "Choose a run", "2": "Choose a short pass",
-        "3": "Choose a long pass", "t": "Pass to the top receiver",
-        "b": "Pass to the bottom receiver"},
+        "3": "Choose a long pass", "g": "Throw to the top receiver",
+        "b": "Throw to the bottom receiver"},
     "led-go-fish": {"1": "Ada", "2": "Bruno", "3": "Clara"},
     "led-merlin": {"enter": "Start, keep the number, or go on",
                    "space": "Press this square"},

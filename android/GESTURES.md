@@ -712,7 +712,7 @@ from the edge counts as a flick until the game is paused or over.
 In the original game:
 
 - Left side, flick any way: run one yard, or change the lane (arrows)
-- Left side, tap: pass (P)
+- Left side, tap: throw a pass (T)
 - Left side, two-finger tap: kick off, punt, or kick a field goal (K)
 - Right side, press: the next thing to do: line up, kick off, or pass (Space
   bar)
@@ -725,10 +725,10 @@ In all the other games:
 
 - Left side, flick any way and hold: run. Hold them (arrows)
 - Left side, flick across a corner and hold: run that way (two arrows)
-- Left side, tap: pass (P)
+- Left side, tap: throw to the receiver you chose (T)
 - Left side, two-finger tap: the other receiver (Tab)
-- Left side, two-finger flick up: pass to the top receiver (T)
-- Left side, two-finger flick down: pass to the bottom receiver (B)
+- Left side, two-finger flick up: throw to the top receiver (G)
+- Left side, two-finger flick down: throw to the bottom receiver (B)
 - Left side, hold: kick, and stop the meter (K)
 - Right side, press: snap the ball, throw, or stop the kick (Space bar)
 - Before the snap, left side, tap: choose a short pass (2)
