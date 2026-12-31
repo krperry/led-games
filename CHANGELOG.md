@@ -25,6 +25,8 @@ match.
 - Baseball: the game no longer ends when a controller in use is taken away.
 - Backgammon: the practice Can he move? no longer ends with an error.
 - Football and Baseball start without a sound device, and say so.
+- Bowling: Settings has a new line, Left and right of the pins. Turn it off to
+  hear only the numbers of the pins that stand.
 - The games start when Windows lists no screen.
 
 ## 1.2.1, 30 December 2026
