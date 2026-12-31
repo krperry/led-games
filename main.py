@@ -59,30 +59,46 @@ def run_game(folder: str, arguments: list[str]) -> None:
     exec(compile(script.read_bytes(), str(script), "exec"), module.__dict__)
 
 
-def start_game(folder: str) -> subprocess.Popen:
-    """Start a game in a process of its own."""
+def run_game_safely(folder: str, arguments: list[str]) -> None:
+    """The game writes its own errors down. This is for a game that cannot
+    even begin, such as when a file is missing."""
+    import crashlog
+    try:
+        run_game(folder, arguments)
+    except Exception as error:
+        if not crashlog.log:
+            crashlog.begin(folder, "in the pack").error(error)
+            crashlog.log.end()
+        sys.exit(1)
+
+
+def start_game(folder: str, settings: dict[str, str]) -> subprocess.Popen:
+    """Start a game in a process of its own, with the settings of the
+    pack."""
     program = [sys.executable]
     if not getattr(sys, "frozen", False):
         program.append(str(HERE / "main.py"))
     # Tells PyInstaller that this is a new program, not a part of this one.
     return subprocess.Popen(
         [*program, "--game", folder],
-        env={**os.environ, "PYINSTALLER_RESET_ENVIRONMENT": "1"})
+        env={**os.environ, **settings,
+             "PYINSTALLER_RESET_ENVIRONMENT": "1"})
 
 
 def main() -> None:
     if len(sys.argv) >= 3 and sys.argv[1] == "--game":
-        run_game(sys.argv[2], sys.argv[3:])
+        run_game_safely(sys.argv[2], sys.argv[3:])
         return
     # Imported only here, so that nothing of ours is loaded in a game.
     import menu
+    from packmenu import FILE, PackMenu
     if len(sys.argv) == 3 and sys.argv[1] == "--self-test":
-        sys.exit(menu.self_test(HERE, sys.argv[2]))
-    from gamepad import Vibration
-    vibration = Vibration()
-    use_controllers(vibration=vibration)
-    menu.Menu(menu.installed_games(HERE), start_game,
-              *menu.make_speaker(), vibration=vibration).run()
+        sys.exit(menu.self_test(HERE, sys.argv[2], PackMenu))
+    import speech
+    import together
+    together.run(lambda: PackMenu(
+        menu.installed_games(HERE), start_game, *speech.make_speaker()[:2],
+        file=FILE), menu.NAME, menu.VERSION, "")
 
 
 if __name__ == "__main__":

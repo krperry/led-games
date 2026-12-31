@@ -119,6 +119,10 @@ class Virtual:
         time.sleep(0.12)
 
 
+ALONE = {"led-bowling": "LED Bowling", "led-football": "LED Football",
+         "led-baseball": "LED Baseball"}     # their folders
+
+
 def wait_for(what, seconds=15):
     end = time.monotonic() + seconds
     while time.monotonic() < end:
@@ -133,6 +137,18 @@ def main() -> None:
     folder = sys.argv[1]
     import gamepad
     import main as program
+    import packmenu
+    import together
+    settings = {**together.plain_values(), together.CONTROLLERS: "on"}
+    packmenu.FILE.parent.mkdir(parents=True, exist_ok=True)
+    packmenu.FILE.write_text(json.dumps({"settings": settings, "reset": 0}))
+    if folder != "menu" and sys.argv[2:] != ["--alone"]:
+        os.environ.update(together.pack_words(settings))
+    elif folder != "menu":               # alone, with its own setting
+        place = Path(os.environ["APPDATA"]) / ALONE.get(folder, folder)
+        place.mkdir(parents=True, exist_ok=True)
+        (place / "settings.json").write_text(json.dumps(
+            {together.CONTROLLERS: "on", "own": [together.CONTROLLERS]}))
     pygame.init()
     pygame.joystick.init()
     pad, found = Virtual(), {}
@@ -167,14 +183,18 @@ def main() -> None:
         found["second"] = it.choice
         pad.lean(1, -1.0)
         found["first"] = it.choice
-        pad.push("rb")
-        pad.push("up")
+        pad.push("rb")                   # Tab
+        found["button"] = it.line()
+        pad.push("a")
+        pad.push("down")
         found["vibration line"] = it.line()
         pad.push("a")
         found["switched off"] = it.line()
         pad.push("a")
         found["felt"] = bool(shakes)
-        pad.push("lb")
+        pad.push("b")
+        pad.push("lb")                   # Shift+Tab
+        found["list"] = said[-1]
         pad.push("b")
         time.sleep(0.2)
         found["closed"] = not it.running
@@ -208,7 +228,9 @@ def main() -> None:
         time.sleep(3)                    # the script writes its report
     else:
         # The game has modules of the same names.
-        for name in ("main", "gamepad", "gamepad_keys"):
+        for name in ("main", "gamepad", "gamepad_keys", "together",
+                     "crashlog", "dialog", "updates", "speech", "packmenu",
+                     "menu"):
             sys.modules.pop(name, None)
         if sys.argv[2:] == ["--alone"]:
             program.GAMES = HERE         # the game's own folder, without us

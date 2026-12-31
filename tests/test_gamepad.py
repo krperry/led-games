@@ -68,6 +68,8 @@ def test_the_real_menu(real):
     found = real["menu"]
     assert "error" not in found
     assert (found["second"], found["first"]) == (1, 0)
+    assert found["button"] == "Settings, button"
+    assert found["list"].startswith("Games list. ")
     assert found["vibration line"].endswith("on")
     assert found["switched off"].endswith("off")
     assert found["felt"] and found["closed"]

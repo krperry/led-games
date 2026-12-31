@@ -60,7 +60,10 @@ class Menu:
         self.fonts: dict = {}
         pygame.display.init()
         pygame.font.init()
-        desktop = pygame.display.get_desktop_sizes()[0]
+        try:
+            desktop = pygame.display.get_desktop_sizes()[0]
+        except (IndexError, pygame.error):
+            desktop = 1280, 800          # Windows may list no screen
         height = min(HEIGHT, int(desktop[1] * 0.86))
         icon = Path(__file__).resolve().parent / "assets" / "icon.png"
         if icon.is_file():
@@ -279,7 +282,7 @@ class Menu:
         pygame.quit()
 
 
-def self_test(here: Path, path: str) -> bool:
+def self_test(here: Path, path: str, make: Any = Menu) -> bool:
     """Write a report proving that a packaged menu has all it needs.
 
     Speaks nothing. Each game has a self-test of its own.
@@ -290,7 +293,7 @@ def self_test(here: Path, path: str) -> bool:
         games = installed_games(here)
         if len(games) != len(wanted):
             raise FileNotFoundError("some games are missing")
-        menu = Menu(games, lambda folder: None, lambda text, interrupt: None)
+        menu = make(games, lambda *_: None, lambda text, interrupt: None)
         menu.draw()
         lines.append(f"ok menu: {len(games)} games")
         import gamepad

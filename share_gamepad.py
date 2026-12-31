@@ -1,11 +1,11 @@
-"""Gives every game the files for game controllers, and the words about them.
+"""Gives every game the files that all of them share.
 
     uv run share_gamepad.py               all games beside this file
     uv run share_gamepad.py led-chess     only these
 
-Run it after a change in gamepad.py or gamepad_keys.py. It copies both and their test, writes
-the part Game controller in README.md, and makes the help page again. It
-commits nothing.
+Run it after a change in one of FILES or SHELL. It copies them and their
+tests, writes the part Game controller in README.md, and makes the help page
+again. It commits nothing.
 """
 import json
 import re
@@ -17,7 +17,10 @@ from pathlib import Path
 import gamepad_keys
 
 HERE = Path(__file__).resolve().parent
-FILES = "gamepad.py", "gamepad_keys.py"
+FILES = ("gamepad.py", "gamepad_keys.py", "crashlog.py", "dialog.py",
+         "speech.py", "together.py", "updates.py")
+TESTS = "conftest.py", "test_gamepad.py", "test_together.py"
+SHELL = "shell.py", "gamemenu.py"        # Football and Baseball have none
 PLACES = "## Settings\n", "## How to get past the line\n"
 
 
@@ -25,8 +28,12 @@ def share(folder: str) -> str:
     game = HERE / folder
     for name in FILES:
         (game / name).write_bytes((HERE / name).read_bytes())
-    test = "test_gamepad.py"
-    (game / "tests" / test).write_bytes((HERE / "shared" / test).read_bytes())
+    for name in SHELL:
+        if (game / name).exists():
+            (game / name).write_bytes((HERE / "shared" / name).read_bytes())
+    for name in TESTS:
+        (game / "tests" / name).write_bytes(
+            (HERE / "shared" / name).read_bytes())
     # Every game has modules of the same names, so each needs its own Python.
     done = subprocess.run([sys.executable, __file__, "--words", folder],
                           capture_output=True, text=True)
@@ -62,6 +69,8 @@ def main() -> None:
         return
     folders = sys.argv[1:] or [game["folder"] for game in json.loads(
         (HERE / "games.json").read_text(encoding="utf-8"))]
+    (HERE / "tests" / "conftest.py").write_bytes(
+        (HERE / "shared" / "conftest.py").read_bytes())
     with ThreadPoolExecutor(6) as pool:
         for line in pool.map(share, folders):
             print(line)
