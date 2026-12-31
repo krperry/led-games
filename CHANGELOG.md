@@ -3,7 +3,7 @@
 The version is in `menu.py` and `pyproject.toml`, and a test checks that they
 match.
 
-## 1.3.0, 31 December 2026
+## 1.3.0-beta.1, 31 December 2026
 
 - **Game controllers are now off until you turn them on.** If you play with a
   controller, press Tab to go to Settings, press Enter, and turn on Game

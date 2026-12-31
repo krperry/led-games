@@ -1,6 +1,6 @@
 [project]
 name = "led-games"
-version = "1.3.0"
+version = "1.3.0-beta.1"
 description = "One accessible menu for all the LED games"
 license = "MIT"
 requires-python = ">=3.15"
