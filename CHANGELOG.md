@@ -3,6 +3,30 @@
 The version is in `menu.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.3.0, 31 December 2026
+
+- **Game controllers are now off until you turn them on.** If you play with a
+  controller, press Tab to go to Settings, press Enter, and turn on Game
+  controllers. You need the keyboard for that once. While it is off, nothing
+  looks for controllers at all.
+- The main screen has three places: the list of games, Settings and Quit. Tab
+  and Shift+Tab go from one to the next.
+- Settings counts for all the games: controllers, vibration, sounds for blind
+  players, opening announcements and looking for updates. If you change one of
+  them in a game, that game keeps its own choice.
+- LED Games can look for a new version and install it. It does so by itself
+  only if you turn that on.
+- If a game stops with an error or does not answer, there is a report. You can
+  read it, save it, email it or delete it. Your name, your files and other
+  personal information are not in it, and nothing is sent until you send it
+  yourself.
+- LED Games offers to close a game that does not answer.
+- A problem with a screen reader or a controller no longer ends a game.
+- Baseball: the game no longer ends when a controller in use is taken away.
+- Backgammon: the practice Can he move? no longer ends with an error.
+- Football and Baseball start without a sound device, and say so.
+- The games start when Windows lists no screen.
+
 ## 1.2.1, 30 December 2026
 
 This repairs two crashes. Nothing else in the games has changed since 1.2.0.

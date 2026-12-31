@@ -30,13 +30,17 @@ The Android app has all forty-eight games too.
   Games for Android". The [Android page](android/README.md) tells how to
   play.
 
-## The menu
+## The main screen
 
-- **Up and Down Arrow:** choose a game
+The main screen has three places: the list of games, Settings and Quit.
+**Tab** goes to the next one and **Shift+Tab** to the one before. After Quit
+you are back in the list, on the same game as before.
+
+- **Up and Down Arrow:** choose a game in the list
 - **A letter:** jump to the next game that starts with it
-- **Enter:** play. The mouse also works.
+- **Enter:** play, or press the button. The mouse also works.
 - **F1:** help
-- **Escape:** close the menu
+- **Escape:** close LED Games
 
 In a game, Escape closes it and brings you back to this menu. Shift+Escape
 does what Escape does when the game is installed by itself, such as open its
@@ -48,14 +52,52 @@ alone: it goes back one step at a time, and closes the table at the end.
 High scores and settings are the same ones that a game uses when it is
 installed by itself, so nothing is lost by changing to LED Games.
 
+## Settings for all the games
+
+Choose Settings on the main screen. These lines count for all the games:
+
+- **Game controllers:** off at first
+- **Controller vibration:** on at first
+- **Sounds for blind players:** on at first. When off, the main screen speaks
+  only if a screen reader is running.
+- **Opening announcements:** on at first
+- **Look for updates at the start:** off at first
+
+If you change one of them in a game, that game keeps its own choice. **Use
+these settings in every game** makes all the games follow this page again. It
+asks first, and leaves the volumes, the scores and everything else alone.
+
+**Check for updates** looks for a new version of LED Games. If there is one,
+you decide whether to install it. Scores and settings stay. A normal version
+never offers a beta.
+
+## If a game stops or does not answer
+
+LED Games then offers a report. You can read it, save a copy, write an email
+with it, or delete it. Send a problem report, in Settings, does the same at
+any time. Nothing is ever sent until you send the email yourself.
+
+The report tells what went wrong, and the versions of the game, of Windows and
+of your screen reader. If controllers are on, it has the numbers of their
+maker and model. Your name, your files and other personal information are not
+in it. The last five reports are kept in the folder that Open the log folder
+shows.
+
+If a game does not answer, LED Games offers to close it. Press Alt+Tab to come
+back to LED Games and answer.
+
 ## Game controllers
 
-A controller works in the menu and in every game as soon as you connect it.
+To play with a game controller, turn on Game controllers in Settings. Until
+then nothing looks for a controller. When it is on, a controller works on the
+main screen and in every game as soon as you connect it.
+
 These are the same everywhere, with the names of an Xbox controller:
 
 - Directional pad or left stick: the arrow keys
 - A: choose, and the main action of a game
 - B in a menu: go back
+- The two bumpers on the main screen: Tab and Shift+Tab
 - Start: the game menu, or pause in Football
 - Back: what to do now
 - Right stick up and down: go through everything else that a game can do or
@@ -64,13 +106,10 @@ These are the same everywhere, with the names of an Xbox controller:
 
 The other buttons differ. Each game tells its own in its Help menu, under
 Controller buttons, and in the part Game controller of its full help page.
-Controller vibration, at the end of the menu and in the settings of each game,
-turns the vibration on or off for all of them.
 
-Each game has this by itself too, without this menu. `gamepad.py` and
-`gamepad_keys.py` are kept here. After a change in them, `uv run
-share_gamepad.py` copies them to the games beside this file. The Android app
-has no controllers.
+Each game has this by itself too, without this menu. The files that all games
+share are kept here and in `shared/`. After a change in them, `uv run
+share_gamepad.py` copies them to the games beside this file.
 
 ## Build the Windows installer
 
@@ -152,7 +191,16 @@ changes to a game that is already released on another branch.
 
 - `games.json`: the games, in the order of the menu
 - `main.py`: starts the menu, or a game when given `--game FOLDER`
-- `menu.py`: the menu's window, keys and speech
+- `menu.py`: the list of games, its window, keys and speech
+- `packmenu.py`: the main screen on Windows, with Settings and Quit
+- `crashlog.py`: notes about crashes and freezes, without personal
+  information
+- `speech.py`: speech that goes on when one screen reader fails
+- `dialog.py`: a question with buttons
+- `together.py`: the settings that games share with the pack, reports and
+  updates
+- `updates.py`: looks for a new version, gets it and checks it
+- `shared/`: more files that are the same in the games, and their tests
 - `update.ps1`: gets the latest games
 - `gamepad.py`: reads the controllers, and presses the keys of the games
 - `gamepad_keys.py`: which button is which key in each game, and the help
