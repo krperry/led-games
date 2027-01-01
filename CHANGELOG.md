@@ -5,8 +5,8 @@ match.
 
 ## 1.3.0, 31 December 2026
 
-This has the same games and the same program as 1.3.0-beta.3. Many of the
-changes come from what players reported and suggested. Since 1.2.1:
+These are all the changes since 1.2.1. Many of them come from what players
+reported and suggested.
 
 - **Game controllers are now off until you turn them on.** If you play with a
   controller, press Tab to go to Settings, press Enter, and turn on Game
@@ -15,7 +15,19 @@ changes come from what players reported and suggested. Since 1.2.1:
   are now on the left side of the keyboard. In most games the old keys still
   work too. The help of each game lists all of its keys.
 - Grave, the key above Tab, says the last message again, in every game and in
-  the menu.
+  the menu. Backspace still does it too.
+- W tells where you are in most games with arrow keys, in place of L. In
+  Boxing, Fencing, Karate and Wrestling, D tells where your opponent is, and G
+  tells what is going on.
+- T throws, passes or pitches in Football Advanced, Basketball Advanced,
+  Soccer Advanced and Baseball, in place of P. In Football Advanced, G throws
+  to the top receiver.
+- F stops the game in Football and Pinball, takes a loose puck or ball in the
+  newer Hockey and Soccer games, and sends a ping in the newer Sub Chase game.
+- T does something else now in three games. In Baseball it no longer repeats
+  the last message. In Basketball Advanced and Soccer Advanced it no longer
+  tells the time: C does in the original games, and S in the newer ones, or V
+  when two people play.
 - If a game stops with an error or does not answer, there is a report. Nothing
   is sent until you send it yourself. LED Games also offers to close a game
   that does not answer.
