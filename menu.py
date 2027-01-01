@@ -8,7 +8,7 @@ import pygame
 
 import dialog
 
-VERSION = "1.3.0-beta.2"                 # keep the same as pyproject.toml
+VERSION = "1.3.0-beta.3"                 # keep the same as pyproject.toml
 NAME = "LED Games Beta" if "-" in VERSION else "LED Games"
 WIDTH, HEIGHT = 1200, 900
 BLACK, WHITE, YELLOW = (10, 9, 12), (244, 244, 240), (255, 214, 64)

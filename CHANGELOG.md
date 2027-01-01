@@ -3,6 +3,14 @@
 The version is in `menu.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.3.0-beta.3, 31 December 2026
+
+- Chess, Checkers and Reversi have keys to cross the board quickly. Control
+  with an arrow key goes to the end of the row or column. Home and End go to
+  the top left and bottom left corners, and Control with Home or End to the
+  top right and bottom right corners.
+- The other games are the same as in 1.3.0-beta.2.
+
 ## 1.3.0-beta.2, 31 December 2026
 
 - In the games with arrow keys, the other keys are now on the left side of the
