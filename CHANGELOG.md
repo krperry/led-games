@@ -3,6 +3,32 @@
 The version is in `menu.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.3.0, 31 December 2026
+
+This has the same games and the same program as 1.3.0-beta.3. Many of the
+changes come from what players reported and suggested. Since 1.2.1:
+
+- **Game controllers are now off until you turn them on.** If you play with a
+  controller, press Tab to go to Settings, press Enter, and turn on Game
+  controllers. You need the keyboard for that once.
+- **New keys for the left hand.** In the games with arrow keys, the other keys
+  are now on the left side of the keyboard. In most games the old keys still
+  work too. The help of each game lists all of its keys.
+- Grave, the key above Tab, says the last message again, in every game and in
+  the menu.
+- If a game stops with an error or does not answer, there is a report. Nothing
+  is sent until you send it yourself. LED Games also offers to close a game
+  that does not answer.
+- The main screen has Settings, which count for all the games.
+- LED Games can look for a new version and install it. It does so by itself
+  only if you turn that on.
+- Chess, Checkers and Reversi have keys to cross the board quickly: Control
+  with an arrow key, Home and End, and Control with Home or End.
+- Bowling has a new setting, Left and right of the pins.
+- A problem with a screen reader or a controller no longer ends a game, and
+  errors in Baseball and Backgammon are repaired.
+- The games start without a sound device, and when Windows lists no screen.
+
 ## 1.3.0-beta.3, 31 December 2026
 
 - Chess, Checkers and Reversi have keys to cross the board quickly. Control
