@@ -16,8 +16,11 @@ except ImportError:                      # then the command "say" speaks
 class Auto:
     def __init__(self) -> None:
         self.saying: subprocess.Popen | None = None
-        self.voice = AVFoundation and \
-            AVFoundation.AVSpeechSynthesizer.alloc().init()
+        self.voice = AVFoundation and self.new_voice()
+
+    @staticmethod
+    def new_voice():
+        return AVFoundation.AVSpeechSynthesizer.alloc().init()
 
     def speak(self, text: str, interrupt: bool = True) -> None:
         if interrupt:
@@ -43,6 +46,8 @@ class Auto:
         if self.voice:
             self.voice.stopSpeakingAtBoundary_(
                 AVFoundation.AVSpeechBoundaryImmediate)
+            # After a stop the old one can stay silent for good.
+            self.voice = self.new_voice()
         elif self.saying:
             self.saying.kill()
             self.saying.wait()
