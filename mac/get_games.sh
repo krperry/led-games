@@ -24,3 +24,4 @@ xargs -P 6 -L 1 bash -c 'get "$0" "$1"' < mac/games.txt
 wanted=$(wc -l < mac/games.txt) found=$(ls games | wc -l)
 echo "$((found)) of $((wanted)) games"
 [ "$((found))" = "$((wanted))" ]
+python3 mac/fix_games.py

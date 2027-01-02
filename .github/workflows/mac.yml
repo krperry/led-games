@@ -34,16 +34,34 @@ jobs:
       - run: uv venv && uv pip install -r mac/requirements.txt
       - run: bash mac/get_games.sh
       - run: source .venv/bin/activate && bash mac/build.sh "$VERSION"
-      - run: bash mac/try_it.sh
-        continue-on-error: true
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: pictures-${{ matrix.runner }}
-          path: |
-            build/pictures
-            build/self-tests
       - uses: actions/upload-artifact@v4
         with:
           name: app-${{ matrix.runner }}
           path: dist/*.zip
+  check:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel]
+        what: [self-tests, try-it]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-${{ matrix.runner }}
+          path: dist
+      - run: ditto -x -k dist/*.zip dist
+      - if: matrix.what == 'self-tests'
+        run: python3 mac/self_tests.py "$PWD/dist/LED Games.app/Contents/MacOS/LED Games"
+      - if: matrix.what == 'try-it'
+        run: bash mac/try_it.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.what }}-${{ matrix.runner }}
+          path: |
+            build/pictures
+            build/self-tests

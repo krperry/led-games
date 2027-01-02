@@ -26,7 +26,7 @@ def test(name: str) -> bool:
 
 def main() -> None:
     REPORTS.mkdir(parents=True, exist_ok=True)
-    games = json.loads(Path("build/games.json").read_text("utf-8"))
+    games = json.loads((Path(PROGRAM).parents[1] / "Resources/games.json").read_text("utf-8"))
     with ThreadPoolExecutor(3) as pool:
         passed = list(pool.map(test, ["menu"] + [
             game["folder"] for game in games]))

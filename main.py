@@ -51,6 +51,10 @@ def run_game(folder: str, arguments: list[str]) -> None:
     # Card Table runs its games like this: --game led-card-table --card GAME
     inside = arguments[1] if arguments[:1] == ["--card"] else folder
     use_controllers(inside)
+    if sys.platform == "darwin" and "--self-test" not in arguments:
+        import atexit
+        import macfront
+        atexit.register(macfront.front, os.getppid())
     if folder not in KEEP_ESCAPE:
         leave_with_escape(pygame)
     script = GAMES / folder / "main.py"
@@ -82,10 +86,14 @@ def start_game(folder: str, settings: dict[str, str]) -> subprocess.Popen:
     if not getattr(sys, "frozen", False):
         program.append(str(HERE / "main.py"))
     # Tells PyInstaller that this is a new program, not a part of this one.
-    return subprocess.Popen(
+    game = subprocess.Popen(
         [*program, "--game", folder],
         env={**os.environ, **settings,
              "PYINSTALLER_RESET_ENVIRONMENT": "1"})
+    if sys.platform == "darwin":
+        import macfront
+        macfront.return_after(game)
+    return game
 
 
 def main() -> None:

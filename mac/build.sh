@@ -15,6 +15,7 @@ pyinstaller --noconfirm --clean --windowed --log-level WARN \
     --osx-bundle-identifier com.blinksoft.ledgames \
     --paths "$PWD/mac" --paths "$PWD/build" --hidden-import games_imports \
     --hidden-import accessible_output2.outputs.auto \
+    --hidden-import macfront \
     --add-data "$PWD/assets:assets" \
     --add-data "$PWD/build/games.json:." \
     --add-data "$PWD/build/stage:games" main.py
@@ -56,6 +57,5 @@ plutil -replace CFBundleShortVersionString -string "${version%%-*}" \
 codesign --force --deep --sign - "$app"
 codesign --verify --deep --strict "$app"
 
-python mac/self_tests.py "$app/Contents/MacOS/LED Games"
 ditto -c -k --keepParent "$app" "dist/LEDGames-Mac-$version-$chip.zip"
 ls -l dist
