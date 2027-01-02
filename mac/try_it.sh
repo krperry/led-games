@@ -19,17 +19,33 @@ press $escape 4; picture 03-back; wants "back from a game" "$menu"
 press $enter 9; kill -9 "$(newest)"; sleep 4
 picture 04-killed; wants "back from a game that crashed" "$menu"
 
+press $escape 3                          # no problem report, thank you
+
 press $c 1; press $enter 10; table=$(newest); picture 05-table
+if [ "$table" = "$menu" ]; then echo "FAILED Card Table did not open"; bad=1; fi
 wants "Card Table has the keyboard" "$table"
-press $enter 3; picture 06-table-enter
-press $enter 8; picture 07-table-enter
-press $enter 8; picture 08-table-enter
+for step in 1 2 3 4; do                  # a list, a game, Play
+    press $enter 6; picture "06-table-enter-$step"
+    [ "$(newest)" != "$table" ] && break
+done
 inside=$(newest)
-if [ "$inside" != "$table" ]; then
+if [ "$inside" = "$table" ]; then
+    echo "FAILED no game opened inside Card Table"; bad=1
+else
+    sleep 5; picture 07-inside
     wants "a game inside Card Table has the keyboard" "$inside"
-    kill "$inside" 2>/dev/null; sleep 4; picture 09-table-back
+    for step in 1 2 3; do
+        kill -0 "$inside" 2>/dev/null && press $escape 4
+    done
+    picture 08-table-back; wants "back at Card Table" "$table"
 fi
-press $escape 2; press $escape 3; press $escape 3; picture 10-end
+for step in 1 2 3 4; do
+    kill -0 "$table" 2>/dev/null && press $escape 4
+done
+picture 09-menu-back; wants "back from Card Table" "$menu"
+press $escape 4
+if kill -0 "$menu" 2>/dev/null; then echo "FAILED the menu did not close"; bad=1
+else echo "ok the menu closed"; fi
 for file in "$HOME/Library/Application Support/LED Games" "$HOME/LED Games"; do
     [ -d "$file" ] && find "$file" -type f
 done
