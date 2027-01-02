@@ -274,6 +274,9 @@ def about_system() -> list[str]:
     if hasattr(sys, "getwindowsversion"):
         now = sys.getwindowsversion()
         lines.append(f"Windows: {now.major}.{now.minor}.{now.build}")
+    elif sys.platform == "darwin":
+        import platform
+        lines.append(f"macOS: {platform.mac_ver()[0]} {platform.machine()}")
     lines.append("Python: " + ".".join(map(str, sys.version_info[:3])))
     game = sys.modules.get("pygame")
     if game and hasattr(game, "version"):

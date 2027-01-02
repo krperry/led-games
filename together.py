@@ -150,6 +150,8 @@ def open_sound(rate: int, size: int, channels: int, buffer: int) -> bool:
     return False
 
 
+MAC = sys.platform == "darwin"
+EDITOR = "TextEdit" if MAC else "Notepad"
 NO_SOUND = ("The sound device did not open, so there are no game sounds. "
             "Check your speakers or headphones, then start the game again. ")
 
@@ -162,8 +164,10 @@ def open_page(address: str) -> bool:
 
 
 def open_file(path: Path | str) -> bool:
-    """As if somebody opened it in Windows."""
+    """As if somebody opened it in Windows or in the Finder."""
     try:
+        if MAC:
+            return subprocess.run(["open", str(path)]).returncode == 0
         os.startfile(path)
         return True
     except (OSError, AttributeError):
@@ -271,7 +275,7 @@ class Extras:
         while True:
             pressed = window.run()
             if pressed == READ:
-                window.text = ("The report is open in Notepad. If you take "
+                window.text = (f"The report is open in {EDITOR}. If you take "
                                "out lines, save it there." if read(path)
                                else "The report could not be opened.")
             elif pressed == SAVE:
@@ -402,6 +406,8 @@ class Extras:
 
 def read(path: Path) -> bool:
     try:
+        if MAC:                          # -t is the text editor
+            return subprocess.run(["open", "-t", str(path)]).returncode == 0
         subprocess.Popen(["notepad.exe", str(path)])
         return True
     except OSError:
@@ -417,6 +423,8 @@ def documents() -> Path:
         if ctypes.windll.shell32.SHGetFolderPathW(None, 5, None, 0,
                                                   place) == 0:
             return Path(place.value)
+    if MAC:
+        return Path.home() / "Documents"
     return Path.home()
 
 

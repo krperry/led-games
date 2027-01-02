@@ -45,7 +45,7 @@ SETTINGS = DATA / "controller.json"      # for all the games
 SWITCH = "Controller vibration"          # its line in Settings
 CONTROLLERS = "Game controllers"         # and the one that allows them
 # The Android app has menus of its own, and controllers always work there.
-PHONE = sys.platform != "win32" or "ledphone" in sys.modules
+PHONE = sys.platform not in ("win32", "darwin") or "ledphone" in sys.modules
 SAFE = 3.0                               # seconds that prove a good start
 SLOW = 0.1                               # vibrating may not take longer
 POLL = 0.003                             # seconds between two looks

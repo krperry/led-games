@@ -9,6 +9,9 @@ import sys
 import types
 from pathlib import Path
 
+if sys.platform == "darwin":             # where every game saves its files
+    os.environ.setdefault("APPDATA", str(
+        Path.home() / "Library" / "Application Support"))
 # A menu of games itself. There Escape goes back one step at a time.
 KEEP_ESCAPE = ("led-card-table",)
 HERE = Path(__file__).resolve().parent
