@@ -1,9 +1,12 @@
 #!/bin/bash
 # Gets the games into games/, each at its commit in mac/games.txt, and gives
-# them the shared files of this branch.
+# them the shared files of this branch. Six at a time.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-while read -r folder commit; do
+
+get() {
+    set -euo pipefail
+    folder=$1 commit=$2
     repo=$(python3 -c "import json, sys; print(next(game['repo'] for game in
 json.load(open('games.json')) if game['folder'] == sys.argv[1]))" "$folder")
     git init -q "games/$folder"
@@ -14,5 +17,10 @@ json.load(open('games.json')) if game['folder'] == sys.argv[1]))" "$folder")
         while read -r file; do
             cp gamepad.py crashlog.py together.py "$(dirname "$file")/"
         done
-done < mac/games.txt
-echo "$(ls games | wc -l) games"
+}
+export -f get
+# xargs fails if any of them does.
+xargs -P 6 -L 1 bash -c 'get "$0" "$1"' < mac/games.txt
+wanted=$(wc -l < mac/games.txt) found=$(ls games | wc -l)
+echo "$((found)) of $((wanted)) games"
+[ "$((found))" = "$((wanted))" ]

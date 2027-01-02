@@ -40,7 +40,9 @@ shutil.copy(Path(sysconfig.get_path("stdlib"), "LICENSE.txt"),
 import pygame
 shutil.copy(Path(pygame.__file__).parent / "docs/generated/LGPL.txt",
             to / "pygame-ce.txt")
-for name in "numpy", "pyinstaller", "pyobjc-core":
+# The packages of pyobjc come without theirs.
+shutil.copy("mac/pyobjc-license.txt", to / "pyobjc.txt")
+for name in "numpy", "pyinstaller":
     found = [each for each in meta.files(name)
              if each.name.lower().startswith(("license", "copying"))]
     if not found:
